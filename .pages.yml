@@ -13,4 +13,16 @@ content:
       - { name: author, type: string }
       - { name: cover, type: image }
       - { name: date, type: date, required: true }
+      - name: lang
+        label: Language
+        type: select
+        options:
+          values: [en, id]
+        default: en
+        required: true
+      - name: translationKey
+        label: Translation key
+        type: string
+        required: true
+        description: Shared slug that pairs the English and Indonesian versions (e.g. swimming-before-sunrise).
       - { name: body, type: rich-text }

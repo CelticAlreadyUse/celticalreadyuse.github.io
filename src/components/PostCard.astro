@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { articleHref, formatDate, getUI } from '../i18n';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  layout?: 'grid' | 'row';
+}
+
+const { post, layout = 'grid' } = Astro.props;
+const lang = post.data.lang;
+const ui = getUI(lang);
+const href = articleHref(lang, post.data.translationKey);
+const dateISO = post.data.date.toISOString().slice(0, 10);
+---
+
+<article class:list={['post-card', `post-card--${layout}`]}>
+  {post.data.cover && (
+    <a class="post-card__cover" href={href} tabindex="-1" aria-hidden="true">
+      <Image src={post.data.cover} alt="" width={layout === 'row' ? 480 : 720} loading="lazy" />
+    </a>
+  )}
+  <div class="post-card__body">
+    <p class="meta">
+      <time datetime={dateISO}>{formatDate(post.data.date, lang)}</time>
+    </p>
+    <h3><a href={href}>{post.data.title}</a></h3>
+    {post.data.description && <p class="summary">{post.data.description}</p>}
+    <a class="read-link" href={href}>{ui.home.readArticle} <span aria-hidden="true">→</span></a>
+  </div>
+</article>

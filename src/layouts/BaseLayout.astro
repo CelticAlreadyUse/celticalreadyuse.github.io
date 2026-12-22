@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import { getUI, homeHref, articlesHref, otherLang, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  enHref?: string;
+  idHref?: string;
+  switchHref?: string;
+}
+
+const { lang, title, description, enHref, idHref, switchHref } = Astro.props;
+const ui = getUI(lang);
+const altLang = otherLang(lang);
+const site = Astro.site ?? 'https://celticalreadyuse.github.io';
+const pathname = Astro.url.pathname;
+const isHome = pathname === homeHref(lang);
+const isArticles = pathname === articlesHref(lang);
+const fallbackSwitch = altLang === 'en' ? (enHref ?? homeHref('en')) : (idHref ?? homeHref('id'));
+const langSwitchHref = switchHref ?? fallbackSwitch;
+const canonical = new URL(pathname, site).href;
+const absolute = (href: string) => new URL(href, site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {enHref && <link rel="alternate" hreflang="en" href={absolute(enHref)} />}
+    {idHref && <link rel="alternate" hreflang="id" href={absolute(idHref)} />}
+    {enHref && <link rel="alternate" hreflang="x-default" href={absolute(enHref)} />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.skipToContent}</a>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href={homeHref(lang)}>{ui.brand}</a>
+        <nav class="site-nav" aria-label={ui.nav.primary}>
+          <a
+            class="site-nav__link"
+            href={homeHref(lang)}
+            aria-current={isHome ? 'page' : undefined}
+          >
+            {ui.nav.home}
+          </a>
+          <a
+            class="site-nav__link"
+            href={articlesHref(lang)}
+            aria-current={isArticles ? 'page' : undefined}
+          >
+            {ui.nav.articles}
+          </a>
+          <a
+            class="lang-switch"
+            href={langSwitchHref}
+            hreflang={altLang}
+            lang={altLang}
+            aria-label={ui.switchLangAria}
+          >
+            {ui.switchLang}
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <span>{ui.footer}</span>
+        <a
+          href="https://www.linkedin.com/in/kanisius-wahyu-1703122a1/"
+          rel="me noopener noreferrer"
+          target="_blank"
+        >
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

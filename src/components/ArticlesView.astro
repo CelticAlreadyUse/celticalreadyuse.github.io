@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+import { articlesHref, getUI, homeHref, type Lang } from '../i18n';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ui = getUI(lang);
+const posts = await getPosts(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${ui.articles.title} — ${ui.brand}`}
+  description={ui.articles.intro}
+  enHref={articlesHref('en')}
+  idHref={articlesHref('id')}
+>
+  <header class="page-head wrap">
+    <p class="eyebrow">{ui.articles.eyebrow}</p>
+    <h1>{ui.articles.title}</h1>
+    <p class="page-intro">{ui.articles.intro}</p>
+  </header>
+
+  <section class="archive wrap" aria-label={ui.articles.title}>
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post) => <PostCard post={post} layout="row" />)}
+      </div>
+    ) : (
+      <p>{ui.articles.empty}</p>
+    )}
+  </section>
+</BaseLayout>

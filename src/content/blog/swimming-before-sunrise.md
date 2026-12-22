@@ -1,9 +1,11 @@
 ---
 title: "Swimming before sunrise"
 description: "An early start on the coast, and the walk back along the cliff."
-author: Nadia Park
+author: Kanisius Wahyu
 date: 2026-11-28
 cover: ../../assets/blog/coast.jpg
+lang: en
+translationKey: swimming-before-sunrise
 ---
 
 We reached the water just before sunrise. By the time the first boat left the harbour, we were **already swimming**.

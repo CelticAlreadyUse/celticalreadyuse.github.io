@@ -14,6 +14,8 @@ const blog = defineCollection({
       author: z.string().optional(),
       cover: image().optional(),
       date: z.coerce.date(),
+      lang: z.enum(['en', 'id']),
+      translationKey: z.string(),
     }),
 })
 
