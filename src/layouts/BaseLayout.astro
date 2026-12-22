@@ -45,7 +45,21 @@ const absolute = (href: string) => new URL(href, site).href;
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href={homeHref(lang)}>{ui.brand}</a>
+        <a class="brand" href={homeHref(lang)} aria-label={ui.nav.home}>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3.5 10.5 12 3.5l8.5 7" />
+            <path d="M5.5 9.5v10h13v-10" />
+            <path d="M9.75 19.5v-5.25h4.5v5.25" />
+          </svg>
+        </a>
         <nav class="site-nav" aria-label={ui.nav.primary}>
           <a
             class="site-nav__link"

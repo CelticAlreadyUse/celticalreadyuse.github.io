@@ -87,12 +87,29 @@ img {
 }
 
 .brand {
-  font-family: var(--sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
   text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.brand:hover {
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.brand svg {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .site-nav {
