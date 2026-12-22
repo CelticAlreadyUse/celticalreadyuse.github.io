@@ -8,6 +8,7 @@ const en = {
   switchLang: 'Bahasa Indonesia',
   switchLangAria: 'Read this site in Bahasa Indonesia',
   skipToContent: 'Skip to content',
+  themeToggle: 'Dark mode',
   footer: 'Written by Kanisius Wahyu in Indonesia.',
   nav: {
     home: 'Home',
@@ -88,6 +89,7 @@ const id: typeof en = {
   switchLang: 'English',
   switchLangAria: 'Baca situs ini dalam bahasa Inggris',
   skipToContent: 'Lewati ke konten',
+  themeToggle: 'Mode gelap',
   footer: 'Ditulis oleh Kanisius Wahyu di Indonesia.',
   nav: {
     home: 'Beranda',

@@ -31,7 +31,24 @@ const absolute = (href: string) => new URL(href, site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonical} />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
     {enHref && <link rel="alternate" hreflang="en" href={absolute(enHref)} />}
     {idHref && <link rel="alternate" hreflang="id" href={absolute(idHref)} />}
     {enHref && <link rel="alternate" hreflang="x-default" href={absolute(enHref)} />}
@@ -75,6 +92,39 @@ const absolute = (href: string) => new URL(href, site).href;
           >
             {ui.nav.articles}
           </a>
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label={ui.themeToggle}
+            aria-pressed="false"
+          >
+            <svg
+              class="theme-toggle__moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />
+            </svg>
+            <svg
+              class="theme-toggle__sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+            </svg>
+          </button>
           <a
             class="lang-switch"
             href={langSwitchHref}
@@ -102,5 +152,43 @@ const absolute = (href: string) => new URL(href, site).href;
         </a>
       </div>
     </footer>
+    <script>
+      const storageKey = 'theme';
+      const root = document.documentElement;
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      const getSavedTheme = () => {
+        try {
+          const value = localStorage.getItem(storageKey);
+          return value === 'light' || value === 'dark' ? value : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const applyTheme = (theme: 'light' | 'dark', persist = false) => {
+        root.dataset.theme = theme;
+        if (persist) {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {
+            /* storage may be unavailable */
+          }
+        }
+        toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
+      };
+
+      if (toggle) {
+        applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+        toggle.addEventListener('click', () => {
+          applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+
+      media.addEventListener('change', (event) => {
+        if (!getSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+      });
+    </script>
   </body>
 </html>
