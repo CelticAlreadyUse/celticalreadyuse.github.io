@@ -40,7 +40,7 @@ const switchHref = alternate
   <article class:list={['article-shell', { 'article-shell--no-toc': tocHeadings.length === 0 }]}>
     <div class="article-intro">
       <header class="article-header">
-        <a class="back-link" href={articlesHref(lang)}>← {ui.articles.back}</a>
+        <a class="back-link" href={articlesHref(lang)}>{ui.articles.back}</a>
         <h1>{post.data.title}</h1>
         {post.data.description && <p class="article-dek">{post.data.description}</p>}
         <p class="meta article-meta">
@@ -85,7 +85,7 @@ const switchHref = alternate
       </div>
 
       <footer class="article-footer">
-        <a class="back-link" href={articlesHref(lang)}>← {ui.articles.back}</a>
+        <a class="back-link" href={articlesHref(lang)}>{ui.articles.back}</a>
       </footer>
     </div>
   </article>

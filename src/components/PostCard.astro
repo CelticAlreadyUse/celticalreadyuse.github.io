@@ -27,6 +27,6 @@ const dateISO = post.data.date.toISOString().slice(0, 10);
     </p>
     <h3><a href={href}>{post.data.title}</a></h3>
     {post.data.description && <p class="summary">{post.data.description}</p>}
-    <a class="read-link" href={href}>{ui.home.readArticle} <span aria-hidden="true">→</span></a>
+    <a class="read-link" href={href}>{ui.home.readArticle}</a>
   </div>
 </article>
