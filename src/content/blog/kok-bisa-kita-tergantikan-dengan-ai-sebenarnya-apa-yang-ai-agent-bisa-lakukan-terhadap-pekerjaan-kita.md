@@ -4,7 +4,7 @@ title: >-
   lakukan terhadap Pekerjaan Kita?
 description: "Melampaui Otomatisasi: Memahami Peran Agentic AI dalam Alur Kerja Perusahaan"
 author: Kanisius Wahyu Santoso
-cover: ../../assets/blog/ea538d80-c9c2-42bf-a128-7b8f4d83634b.gif
+cover: ../../assets/blog/54b13e25-12e2-4458-a51d-263951b34560.gif
 date: 2026-12-22
 lang: id
 translationKey: apa-yang-sebenarnya-ai-bisa-lakukan
