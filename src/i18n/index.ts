@@ -15,16 +15,48 @@ const en = {
     primary: 'Main navigation',
   },
   home: {
-    eyebrow: 'Personal blog',
-    title: 'Notes from work, walks, and the quiet in between.',
+    kicker: 'Software developer · Indonesia',
+    statement: 'I turn messy workflows into clear, dependable web tools.',
     intro:
-      'This is my personal corner of the web, where I write down things I notice: lessons from building software, slow mornings, and the places that help me think. Nothing here is on a schedule — just field notes, gathered as I go.',
+      "I'm Kanisius Wahyu, a software developer who takes tangled processes — spreadsheets held together by habit, tools that don't talk to each other — and shapes them into one calm, useful application. This is my field notebook: notes on the work, and the slow mornings around it.",
+    ctaPrimary: 'Read the field notes',
+    ctaSecondary: 'What I can solve',
+    visualLabels: ['Slow mornings', 'Morning light', 'Clean systems'],
+    strip: ['Web applications', 'Internal tools', 'Workflow automation', 'Interface design'],
+    problemLabel: 'The problem I solve',
+    problemLead: 'Work gets stuck between people, spreadsheets, and five different tools.',
+    problemBody:
+      'My biggest focus is taking that tangled, manual process, stripping away the unnecessary steps, and building a web application that holds the whole workflow in one place — clear to use, reliable as it grows, and easy to maintain.',
+    focusLabel: 'How I can help',
+    focusTitle: 'Three ways I make work lighter.',
+    focus: [
+      {
+        icon: 'map',
+        title: 'Make it clear',
+        body: 'I map the real process and turn it into a simple flow everyone understands — no guessing, no hidden steps.',
+      },
+      {
+        icon: 'build',
+        title: 'Build it properly',
+        body: 'Fast, accessible web applications with interfaces that feel obvious and systems that stay steady under pressure.',
+      },
+      {
+        icon: 'grow',
+        title: 'Make it last',
+        body: 'Clean code, sensible automation and documentation your team can actually use after I hand it over.',
+      },
+    ],
     aboutTitle: 'About me',
     about: [
       "I'm Kanisius Wahyu, a software developer based in Indonesia. Most of my days go into building web applications, untangling systems, and learning in public.",
       'Outside of work I like early walks, swimming when the water is cold, and keeping a notebook close. This blog is where those two sides meet.',
     ],
     role: 'Software developer based in Indonesia',
+    facts: [
+      { label: 'Based in', value: 'Indonesia' },
+      { label: 'Focus', value: 'Web apps & internal tools' },
+      { label: 'Off the clock', value: 'Walks, water, notebooks' },
+    ],
     topicsTitle: 'What I write about',
     topics: [
       'Software and the craft of building things',
@@ -63,16 +95,48 @@ const id: typeof en = {
     primary: 'Navigasi utama',
   },
   home: {
-    eyebrow: 'Blog pribadi',
-    title: 'Catatan dari pekerjaan, perjalanan kaki, dan waktu-waktu tenang di antaranya.',
+    kicker: 'Pengembang perangkat lunak · Indonesia',
+    statement: 'Saya ubah alur kerja yang berantakan jadi aplikasi web yang jelas dan andal.',
     intro:
-      'Ini sudut pribadi saya di internet, tempat saya menuliskan hal-hal yang saya perhatikan: pelajaran dari membangun perangkat lunak, pagi yang lambat, dan tempat-tempat yang membantu saya berpikir. Tidak ada jadwal tetap di sini — hanya catatan lapangan yang saya kumpulkan sepanjang jalan.',
+      'Saya Kanisius Wahyu, pengembang perangkat lunak yang suka merapikan proses kusut — spreadsheet yang ditahan kebiasaan, alat yang tidak saling terhubung — lalu membentuknya jadi satu aplikasi yang tenang dan berguna. Ini buku catatan lapangan saya: tulisan tentang pekerjaan itu, dan pagi-pagi pelan di sekitarnya.',
+    ctaPrimary: 'Baca catatan lapangan',
+    ctaSecondary: 'Yang bisa saya pecahkan',
+    visualLabels: ['Pagi yang tenang', 'Cahaya pagi', 'Sistem rapi'],
+    strip: ['Aplikasi web', 'Alat internal', 'Otomasi alur kerja', 'Desain antarmuka'],
+    problemLabel: 'Masalah yang saya pecahkan',
+    problemLead: 'Pekerjaan tersendat di antara orang, spreadsheet, dan lima alat yang berbeda.',
+    problemBody:
+      'Fokus terbesar saya: mengambil proses manual yang kusut itu, membuang langkah yang tidak perlu, lalu membangun aplikasi web yang menampung seluruh alur kerja di satu tempat — jelas dipakai, andal saat berkembang, dan mudah dirawat.',
+    focusLabel: 'Cara saya membantu',
+    focusTitle: 'Tiga cara saya meringankan pekerjaan.',
+    focus: [
+      {
+        icon: 'map',
+        title: 'Buat jelas',
+        body: 'Saya petakan proses yang sebenarnya dan mengubahnya jadi alur sederhana yang dipahami semua orang — tanpa menebak, tanpa langkah tersembunyi.',
+      },
+      {
+        icon: 'build',
+        title: 'Bangun dengan benar',
+        body: 'Aplikasi web yang cepat dan aksesibel, dengan antarmuka yang terasa jelas dan sistem yang tetap stabil saat beban datang.',
+      },
+      {
+        icon: 'grow',
+        title: 'Agar bertahan lama',
+        body: 'Kode bersih, otomasi yang masuk akal, dan dokumentasi yang benar-benar bisa dipakai tim setelah saya serahkan.',
+      },
+    ],
     aboutTitle: 'Tentang saya',
     about: [
       'Saya Kanisius Wahyu, pengembang perangkat lunak yang berbasis di Indonesia. Sebagian besar hari saya diisi dengan membangun aplikasi web, merapikan sistem, dan belajar secara terbuka.',
-      'Di luar pekerjaan, saya suka berjalan pagi, berenang saat air masih dingin, dan selalu menyiapkan buku catatan di dekat saya. Blog ini adalah tempat kedua sisi itu bertemu.',
+      'Di luar pekerjaan, saya suka berjalan pagi, berenang saat air masih dingin, dan menjaga buku catatan tetap dekat. Blog ini adalah tempat kedua sisi itu bertemu.',
     ],
     role: 'Pengembang perangkat lunak yang berbasis di Indonesia',
+    facts: [
+      { label: 'Berbasis di', value: 'Indonesia' },
+      { label: 'Fokus', value: 'Aplikasi web & alat internal' },
+      { label: 'Di luar jam kerja', value: 'Jalan kaki, air, buku catatan' },
+    ],
     topicsTitle: 'Yang saya tulis',
     topics: [
       'Perangkat lunak dan seni membangun sesuatu',

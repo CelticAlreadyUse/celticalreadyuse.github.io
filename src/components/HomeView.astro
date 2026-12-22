@@ -1,8 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from './PostCard.astro';
 import { articlesHref, getUI, homeHref, type Lang } from '../i18n';
 import { getPosts } from '../lib/posts';
+import coast from '../assets/blog/coast.jpg';
+import lake from '../assets/blog/lake.jpg';
+import studio from '../assets/blog/studio.jpg';
 
 interface Props {
   lang: Lang;
@@ -23,27 +27,123 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
   enHref={homeHref('en')}
   idHref={homeHref('id')}
 >
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">{ui.home.eyebrow}</p>
-      <h1>{ui.home.title}</h1>
-      <p class="hero__intro">{ui.home.intro}</p>
-      <div class="hero__actions">
-        <a class="button" href={articlesHref(lang)}>
-          {ui.home.allArticles} <span aria-hidden="true">→</span>
-        </a>
+  <section class="home-hero">
+    <div class="wrap home-hero__grid">
+      <div class="home-hero__copy">
+        <p class="home-kicker">
+          <span class="home-kicker__dot" aria-hidden="true"></span>
+          {ui.home.kicker}
+        </p>
+        <h1 class="home-hero__name">
+          <span>Kanisius</span>
+          <span class="home-hero__name-last">Wahyu</span>
+        </h1>
+        <p class="home-hero__statement">{ui.home.statement}</p>
+        <p class="home-hero__intro">{ui.home.intro}</p>
+        <div class="home-hero__actions">
+          <a class="home-button home-button--solid" href={articlesHref(lang)}>
+            {ui.home.ctaPrimary} <span aria-hidden="true">→</span>
+          </a>
+          <a class="home-button home-button--ghost" href="#problem">
+            {ui.home.ctaSecondary} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="home-collage">
+        <svg class="home-collage__spark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M40 6v68M6 40h68M16 16l48 48M64 16 16 64" />
+            <path d="M40 19v42M19 40h42M25 25l30 30M55 25 25 55" opacity=".55" />
+          </g>
+        </svg>
+
+        <figure class="home-collage__card home-collage__card--one">
+          <Image src={lake} alt="" width={560} />
+          <figcaption>{ui.home.visualLabels[0]}</figcaption>
+        </figure>
+        <figure class="home-collage__card home-collage__card--two">
+          <Image src={coast} alt="" width={560} />
+          <figcaption>{ui.home.visualLabels[1]}</figcaption>
+        </figure>
+        <figure class="home-collage__card home-collage__card--three">
+          <Image src={studio} alt="" width={560} />
+          <figcaption>{ui.home.visualLabels[2]}</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="about" class="section">
+  <section class="home-strip" aria-label={ui.home.focusLabel}>
+    <div class="wrap home-strip__inner">
+      {ui.home.strip.map((item, index) => (
+        <span class="home-strip__item">
+          {item}
+          {index < ui.home.strip.length - 1 && (
+            <span class="home-strip__star" aria-hidden="true">✳</span>
+          )}
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <section id="problem" class="home-problem">
     <div class="wrap">
-      <div class="about__grid">
-        <aside class="profile-card" aria-label={ui.home.aboutTitle}>
-          <div class="monogram" aria-hidden="true">KW</div>
-          <p class="profile-card__name">Kanisius Wahyu</p>
-          <p class="profile-card__role">{ui.home.role}</p>
-          <ul class="profile-links" aria-label={ui.home.linksTitle}>
+      <p class="home-label">{ui.home.problemLabel}</p>
+      <p class="home-problem__lead">{ui.home.problemLead}</p>
+      <div class="home-problem__row">
+        <div class="home-problem__index" aria-hidden="true">01</div>
+        <p class="home-problem__body">{ui.home.problemBody}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-focus">
+    <div class="wrap">
+      <p class="home-label">{ui.home.focusLabel}</p>
+      <h2 class="home-section-title">{ui.home.focusTitle}</h2>
+      <div class="home-focus__grid">
+        {ui.home.focus.map((item, index) => (
+          <article class="home-focus__card">
+            <span class="home-focus__num" aria-hidden="true">0{index + 1}</span>
+            <div class="home-focus__icon" aria-hidden="true">
+              {item.icon === 'map' && (
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="8" r="2.6" />
+                  <circle cx="25" cy="13" r="2.6" />
+                  <circle cx="11" cy="24" r="2.6" />
+                  <path d="M9.5 8.8 22.5 12.2M22.8 15.2 13.1 21.8M9.2 10.6v10.8" />
+                </svg>
+              )}
+              {item.icon === 'build' && (
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 11l-6 5 6 5M21 11l6 5-6 5M18.5 7.5l-5 17" />
+                </svg>
+              )}
+              {item.icon === 'grow' && (
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 4c.8 6.4 4.8 10.4 11.2 11.2C20.8 16 16.8 20 16 26.4 15.2 20 11.2 16 4.8 15.2 11.2 14.4 15.2 10.4 16 4Z" />
+                  <path d="M25.5 22.5v4M23.5 24.5h4" />
+                </svg>
+              )}
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="home-about">
+    <div class="wrap">
+      <div class="home-about__grid">
+        <aside class="home-about__profile" aria-label={ui.home.aboutTitle}>
+          <div class="home-monogram" aria-hidden="true">KW</div>
+          <p class="home-label">{ui.home.aboutTitle}</p>
+          <p class="home-about__name">Kanisius Wahyu</p>
+          <p class="home-about__role">{ui.home.role}</p>
+          <ul class="home-profile-links" aria-label={ui.home.linksTitle}>
             <li>
               <a href={linkedinUrl} rel="me noopener noreferrer" target="_blank">
                 LinkedIn <span aria-hidden="true">↗</span>
@@ -57,11 +157,20 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
           </ul>
         </aside>
 
-        <div class="about__body">
-          <h2 class="section-title">{ui.home.aboutTitle}</h2>
+        <div class="home-about__copy">
           {ui.home.about.map((paragraph) => <p>{paragraph}</p>)}
-          <h3 class="minor-title">{ui.home.topicsTitle}</h3>
-          <ul class="topic-list">
+
+          <dl class="home-facts">
+            {ui.home.facts.map((fact) => (
+              <div class="home-facts__item">
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <h3 class="home-minor">{ui.home.topicsTitle}</h3>
+          <ul class="home-topics">
             {ui.home.topics.map((topic) => <li>{topic}</li>)}
           </ul>
         </div>
@@ -69,10 +178,10 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
     </div>
   </section>
 
-  <section class="section">
+  <section class="home-latest">
     <div class="wrap">
-      <div class="section-heading">
-        <h2 class="section-title">{ui.home.latestTitle}</h2>
+      <div class="home-latest__head">
+        <h2 class="home-section-title">{ui.home.latestTitle}</h2>
         <a class="text-link" href={articlesHref(lang)}>{ui.home.allArticles} →</a>
       </div>
       {latest.length > 0 ? (
@@ -85,3 +194,599 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+    background:
+      radial-gradient(circle at 86% 8%, rgba(150, 69, 43, 0.14), transparent 34%),
+      linear-gradient(180deg, #fbf7ee 0%, var(--bg) 78%);
+  }
+
+  .home-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.75fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .home-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1.55rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 254, 250, 0.7);
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .home-kicker__dot {
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(150, 69, 43, 0.15);
+  }
+
+  .home-hero__name {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: clamp(4rem, 11vw, 7.5rem);
+    font-weight: 500;
+    line-height: 0.84;
+    letter-spacing: -0.065em;
+  }
+
+  .home-hero__name span {
+    display: block;
+  }
+
+  .home-hero__name-last {
+    margin-left: 0.28em;
+    color: var(--accent);
+    font-style: italic;
+    letter-spacing: -0.075em;
+  }
+
+  .home-hero__statement {
+    max-width: 22ch;
+    margin: clamp(1.6rem, 3vw, 2.25rem) 0 1rem;
+    font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+
+  .home-hero__intro {
+    max-width: 37rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.85rem;
+  }
+
+  .home-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.78rem 1.15rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .home-button--solid {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .home-button--solid:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .home-button--ghost {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .home-button--ghost:hover {
+    border-color: var(--ink);
+    background: var(--card);
+  }
+
+  /* Hero photo collage */
+
+  .home-collage {
+    position: relative;
+    min-height: clamp(21rem, 30vw, 23.5rem);
+    isolation: isolate;
+  }
+
+  .home-collage::before {
+    content: "";
+    position: absolute;
+    inset: 11% -3% 7% 16%;
+    z-index: 0;
+    border-radius: 1.25rem;
+    background: var(--accent);
+    opacity: 0.92;
+    transform: rotate(3deg);
+  }
+
+  .home-collage__spark {
+    position: absolute;
+    top: -1.15rem;
+    right: 0.35rem;
+    z-index: 5;
+    width: clamp(3.2rem, 6vw, 4.6rem);
+    height: auto;
+    color: var(--ink);
+    animation: home-spin 32s linear infinite;
+  }
+
+  .home-collage__card {
+    position: absolute;
+    z-index: 1;
+    margin: 0;
+    padding: 0.42rem 0.42rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--bg);
+    box-shadow: 0 18px 38px rgba(32, 51, 48, 0.16);
+  }
+
+  .home-collage__card :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.25rem;
+  }
+
+  .home-collage__card figcaption {
+    padding: 0.42rem 0.15rem 0;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .home-collage__card--one {
+    top: 0;
+    left: 0;
+    width: 58%;
+    transform: rotate(-3.2deg);
+  }
+
+  .home-collage__card--two {
+    top: 12%;
+    right: 0;
+    z-index: 2;
+    width: 54%;
+    transform: rotate(3.2deg);
+  }
+
+  .home-collage__card--three {
+    bottom: 0;
+    left: 12%;
+    z-index: 3;
+    width: 52%;
+    transform: rotate(-1.4deg);
+  }
+
+  /* Capability strip */
+
+  .home-strip {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .home-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0;
+    padding-block: 0.85rem;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .home-strip__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.05rem;
+  }
+
+  .home-strip__item:not(:last-child) {
+    margin-right: 1.05rem;
+  }
+
+  .home-strip__star {
+    color: #e8aa87;
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+
+  /* Problem statement */
+
+  .home-problem {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+    border-block: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .home-label {
+    margin: 0 0 1.15rem;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .home-problem__lead {
+    max-width: 24ch;
+    margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: clamp(2.05rem, 4.7vw, 3.7rem);
+    font-weight: 500;
+    line-height: 1.07;
+    letter-spacing: -0.045em;
+  }
+
+  .home-problem__row {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    align-items: start;
+    max-width: 44rem;
+  }
+
+  .home-problem__index {
+    padding-top: 0.35rem;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .home-problem__index::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-top: 0.65rem;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  .home-problem__body {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+    line-height: 1.65;
+  }
+
+  /* Focus cards */
+
+  .home-focus {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .home-section-title {
+    max-width: 19ch;
+    margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+
+  .home-focus__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .home-focus__card {
+    position: relative;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .home-focus__icon {
+    display: grid;
+    place-items: center;
+    width: 3.05rem;
+    height: 3.05rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--accent);
+  }
+
+  .home-focus__icon svg {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .home-focus__num {
+    position: absolute;
+    top: 1.25rem;
+    right: 0;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .home-focus__card h3 {
+    margin: 0 0 0.55rem;
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .home-focus__card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.99rem;
+    line-height: 1.62;
+  }
+
+  /* About */
+
+  .home-about {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .home-about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .home-about__profile {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--card);
+  }
+
+  .home-monogram {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-bottom: 1.15rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+  }
+
+  .home-about__profile .home-label {
+    margin-bottom: 0.55rem;
+  }
+
+  .home-about__name {
+    margin: 0 0 0.25rem;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .home-about__role {
+    margin: 0 0 1.15rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .home-profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .home-profile-links a {
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .home-profile-links a:hover {
+    border-color: var(--ink);
+  }
+
+  .home-about__copy > p {
+    margin: 0 0 1rem;
+    line-height: 1.68;
+  }
+
+  .home-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem 1.25rem;
+    margin: 1.75rem 0 0;
+    padding: 1.15rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .home-facts__item dt {
+    margin-bottom: 0.18rem;
+    color: var(--accent);
+    font-family: var(--sans);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .home-facts__item dd {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .home-minor {
+    margin: 1.75rem 0 0.55rem;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .home-topics {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .home-topics li {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  /* Latest articles */
+
+  .home-latest {
+    padding-block: clamp(3rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .home-latest__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .home-latest__head .home-section-title {
+    margin: 0;
+  }
+
+  @keyframes home-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .home-hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-hero__copy {
+      max-width: 42rem;
+    }
+
+    .home-collage {
+      width: min(100%, 26rem);
+      min-height: 23rem;
+      margin: 0.75rem auto 0;
+    }
+
+    .home-focus__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .home-about__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-about__profile {
+      max-width: 24rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .home-hero {
+      padding-top: 2.75rem;
+    }
+
+    .home-hero__name-last {
+      margin-left: 0.16em;
+    }
+
+    .home-collage {
+      width: 100%;
+      min-height: 20.5rem;
+    }
+
+    .home-facts {
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-collage__spark {
+      animation: none;
+    }
+
+    .home-button {
+      transition: none;
+    }
+  }
+</style>
