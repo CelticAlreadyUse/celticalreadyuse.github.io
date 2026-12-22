@@ -9,6 +9,8 @@ date: 2026-12-22
 lang: id
 translationKey: apa-yang-sebenarnya-ai-bisa-lakukan
 ---
+study research: [https://drive.google.com/drive/folders/1Raq53RBGq3GC5IWjZPDTOcrqPcoG9alQ?usp=sharing](https://drive.google.com/drive/folders/1Raq53RBGq3GC5IWjZPDTOcrqPcoG9alQ?usp=sharing)
+
 *Bagaimana AI agent, orkestrasi workflow, dan pengawasan manusia dapat mengatasi kesenjangan antara proses bisnis yang dirancang dan pelaksanaannya di organisasi.*
 
 ## 1. Kesenjangan Eksekusi: Ketika Proses yang Terdokumentasi Tidak Berjalan Sebagaimana Mestinya
