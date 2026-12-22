@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from './PostCard.astro';
 import { articlesHref, getUI, homeHref, type Lang } from '../i18n';
 import { getPosts } from '../lib/posts';
+import portrait from '../assets/blog/367e227c-77f2-444d-95e3-efc5c083db53.jpg';
 
 interface Props {
   lang: Lang;
@@ -39,6 +41,10 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
           </a>
         </div>
       </div>
+
+      <figure class="home-portrait">
+        <Image src={portrait} alt="Kanisius Wahyu" width={720} />
+      </figure>
     </div>
   </section>
 
@@ -134,11 +140,29 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
   }
 
   .home-hero__grid {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 18.5rem);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
   }
 
   .home-hero__copy {
     max-width: 42rem;
+  }
+
+  .home-portrait {
+    margin: 0;
+  }
+
+  .home-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: 0.35rem;
+    background: var(--card);
   }
 
   .home-kicker {
@@ -435,6 +459,14 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
   }
 
   @media (max-width: 900px) {
+    .home-hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-portrait {
+      max-width: 17rem;
+    }
+
     .home-about__grid {
       grid-template-columns: 1fr;
     }
