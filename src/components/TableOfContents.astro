@@ -1,0 +1,114 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  label: string;
+}
+
+const { headings, label } = Astro.props;
+const items = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+{
+  items.length > 0 && (
+    <nav class="toc" aria-label={label} data-toc>
+      <details class="toc__details" open>
+        <summary class="toc__title">{label}</summary>
+        <ol class="toc__list">
+          {items.map((heading) => (
+            <li
+              class:list={[
+                'toc__item',
+                `toc__item--depth-${heading.depth}`,
+              ]}
+            >
+              <a
+                class="toc__link"
+                href={`#${heading.slug}`}
+                data-toc-link={heading.slug}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+  )
+}
+
+<script>
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+
+  if (toc) {
+    const details = toc.querySelector<HTMLDetailsElement>('details');
+    const mobile = window.matchMedia('(max-width: 960px)');
+    const links = Array.from(
+      toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'),
+    );
+    const entries = links
+      .map((link) => {
+        const id = link.dataset.tocLink;
+        const heading = id ? document.getElementById(id) : null;
+        return heading ? { link, heading } : null;
+      })
+      .filter(
+        (entry): entry is { link: HTMLAnchorElement; heading: HTMLElement } =>
+          entry !== null,
+      );
+
+    if (details && mobile.matches) {
+      details.open = false;
+    }
+
+    for (const link of links) {
+      link.addEventListener('click', () => {
+        if (details && mobile.matches) details.open = false;
+      });
+    }
+
+    if (entries.length > 0) {
+      let scheduled = false;
+
+      const updateActive = () => {
+        scheduled = false;
+        let active: (typeof entries)[number] | undefined;
+        const nearBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2;
+
+        if (nearBottom) {
+          active = entries[entries.length - 1];
+        } else {
+          for (const entry of entries) {
+            if (entry.heading.getBoundingClientRect().top <= 120) {
+              active = entry;
+            }
+          }
+        }
+
+        for (const entry of entries) {
+          const isActive = entry === active;
+          entry.link.classList.toggle('is-active', isActive);
+          if (isActive) {
+            entry.link.setAttribute('aria-current', 'location');
+          } else {
+            entry.link.removeAttribute('aria-current');
+          }
+        }
+      };
+
+      const scheduleUpdate = () => {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(updateActive);
+      };
+
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('hashchange', scheduleUpdate);
+      updateActive();
+    }
+  }
+</script>
