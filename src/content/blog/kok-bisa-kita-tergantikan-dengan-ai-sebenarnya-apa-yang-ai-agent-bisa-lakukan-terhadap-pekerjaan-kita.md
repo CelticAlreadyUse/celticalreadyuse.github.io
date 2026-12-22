@@ -9,7 +9,7 @@ date: 2026-12-22
 lang: id
 translationKey: apa-yang-sebenarnya-ai-bisa-lakukan
 ---
-study research: [https://drive.google.com/drive/folders/1Raq53RBGq3GC5IWjZPDTOcrqPcoG9alQ?usp=sharing](https://drive.google.com/drive/folders/1Raq53RBGq3GC5IWjZPDTOcrqPcoG9alQ?usp=sharing)
+study research: [https://drive.google.com/file/d/1KrJaiD9qXRdH6BtdOhK24AZP\_qUNNCYm/view?usp=drive\_link](https://drive.google.com/file/d/1KrJaiD9qXRdH6BtdOhK24AZP_qUNNCYm/view?usp=drive_link)
 
 *Bagaimana AI agent, orkestrasi workflow, dan pengawasan manusia dapat mengatasi kesenjangan antara proses bisnis yang dirancang dan pelaksanaannya di organisasi.*
 
