@@ -909,3 +909,18 @@ img {
     transition: none;
   }
 }
+
+.switch-short {display:none}
+@media (max-width: 600px) {
+  .switch-short { display: inline }
+  .switch-full { display: none }
+  .site-header__inner { padding: 0.9rem 1rem; gap: .45rem }
+  .site-nav { gap: clamp(.45rem, 2.8vw, 1rem) }
+  .site-nav__link { padding-block: .5rem }
+  .brand { width: 2.4rem; height: 2.4rem }
+}
+@media (max-width: 360px) {
+  .site-header__inner { padding-inline: .65rem }
+  .site-nav { gap: .47rem; font-size: .78rem }
+  .brand { width: 2rem; height: 2rem }
+}

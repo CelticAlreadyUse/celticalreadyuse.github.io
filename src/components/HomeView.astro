@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import ServiceIntro from './ServiceIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from './PostCard.astro';
 import { articlesHref, getUI, homeHref, type Lang } from '../i18n';
 import { getPosts } from '../lib/posts';
-import banner from '../assets/brand/whayra-banner.png';
+import { getService } from '../i18n/services';
 
 interface Props {
   lang: Lang;
@@ -20,72 +20,12 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
 
 <BaseLayout
   lang={lang}
-  title={`${ui.brand} · ${ui.tagline}`}
-  description={ui.home.intro}
+  title={`Whayra Studio · ${getService(lang).title} ${getService(lang).emphasis} · Kanisius Wahyu`}
+  description={getService(lang).intro}
   enHref={homeHref('en')}
   idHref={homeHref('id')}
 >
-  <section class="home-hero">
-    <div class="wrap home-hero__grid">
-      <div class="home-hero__copy">
-        <p class="home-kicker">{ui.home.kicker}</p>
-        <h1 class="home-hero__name">Kanisius Wahyu</h1>
-        <p class="home-hero__statement">{ui.home.statement}</p>
-        <p class="home-hero__intro">{ui.home.intro}</p>
-        <div class="home-hero__actions">
-          <a class="home-button home-button--solid" href={articlesHref(lang)}>
-            {ui.home.ctaPrimary}
-          </a>
-          <a class="home-button home-button--ghost" href="#problem">
-            {ui.home.ctaSecondary}
-          </a>
-        </div>
-      </div>
-
-      <figure class="home-banner">
-        <Image
-          src={banner}
-          alt="Whayra Studio — Premium Web Design & Digital Experience. Landing Page · Company Profile · Business Website. Build your presence."
-          width={1440}
-          widths={[480, 960, 1440]}
-          sizes="(max-width: 960px) calc(100vw - 3rem), 912px"
-          loading="eager"
-        />
-      </figure>
-    </div>
-  </section>
-
-  <section class="home-strip" aria-label={ui.home.focusLabel}>
-    <div class="wrap">
-      <ul class="home-strip__list">
-        {ui.home.strip.map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section id="problem" class="home-problem">
-    <div class="wrap">
-      <h2 class="home-problem__lead">{ui.home.problemLead}</h2>
-      <p class="home-problem__body">{ui.home.problemBody}</p>
-    </div>
-  </section>
-
-  <section class="home-focus">
-    <div class="wrap">
-      <h2 class="home-section-title">{ui.home.focusTitle}</h2>
-      <ol class="home-steps">
-        {ui.home.focus.map((item, index) => (
-          <li class="home-step">
-            <span class="home-step__num" aria-hidden="true">{index + 1}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <ServiceIntro lang={lang} />
 
   <section id="about" class="home-about">
     <div class="wrap">
@@ -142,160 +82,6 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
 </BaseLayout>
 
 <style>
-  .home-hero {
-    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 3.5rem);
-  }
-
-  .home-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-
-  .home-hero__copy {
-    max-width: 42rem;
-  }
-
-  .home-banner {
-    margin: 0;
-  }
-
-  .home-banner img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0.35rem;
-    background: var(--card);
-  }
-
-  .home-kicker {
-    margin: 0 0 1.1rem;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    font-weight: 500;
-  }
-
-  .home-hero__name {
-    margin: 0;
-    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    font-size: clamp(2.8rem, 6vw, 4.5rem);
-    font-weight: 500;
-    line-height: 0.98;
-    letter-spacing: -0.045em;
-  }
-
-  .home-hero__statement {
-    max-width: 22ch;
-    margin: 1.35rem 0 0.9rem;
-    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .home-hero__intro {
-    max-width: 36rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.98rem;
-    line-height: 1.65;
-  }
-
-  .home-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-top: 1.6rem;
-  }
-
-  .home-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.7rem 1.05rem;
-    border: 1px solid var(--ink);
-    border-radius: 0.35rem;
-    font-family: var(--sans);
-    font-size: 0.86rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-decoration: none;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .home-button:active {
-    transform: translateY(1px);
-  }
-
-  .home-button--solid {
-    background: var(--ink);
-    color: var(--bg);
-  }
-
-  .home-button--solid:hover {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-
-  .home-button--ghost {
-    border-color: var(--line);
-    color: var(--ink);
-  }
-
-  .home-button--ghost:hover {
-    border-color: var(--ink);
-    background: var(--card);
-  }
-
-  .home-strip {
-    border-block: 1px solid var(--line);
-  }
-
-  .home-strip__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.5rem;
-    margin: 0;
-    padding: 0.85rem 0;
-    list-style: none;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.8rem;
-  }
-
-  .home-problem {
-    padding-block: clamp(2.75rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--line);
-    background: var(--card);
-  }
-
-  .home-problem__lead {
-    max-width: 26ch;
-    margin: 0 0 1.25rem;
-    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    font-size: clamp(1.75rem, 3.3vw, 2.6rem);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-  }
-
-  .home-problem__body {
-    max-width: 40rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
-  }
-
-  .home-focus {
-    padding-block: clamp(2.75rem, 5vw, 4rem);
-  }
-
   .home-section-title {
     max-width: 26ch;
     margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
@@ -304,44 +90,6 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.03em;
-  }
-
-  .home-steps {
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--line);
-    list-style: none;
-  }
-
-  .home-step {
-    display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    gap: 1rem;
-    padding: 1.35rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .home-step__num {
-    padding-top: 0.15rem;
-    color: var(--accent);
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-
-  .home-step h3 {
-    margin: 0 0 0.35rem;
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.25;
-  }
-
-  .home-step p {
-    max-width: 44rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.98rem;
-    line-height: 1.65;
   }
 
   .home-about {
@@ -469,9 +217,6 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
   }
 
   @media (max-width: 640px) {
-    .home-hero {
-      padding-top: 2rem;
-    }
 
     .home-facts__item {
       grid-template-columns: 7rem minmax(0, 1fr);
@@ -479,9 +224,4 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .home-button {
-      transition: none;
-    }
-  }
 </style>

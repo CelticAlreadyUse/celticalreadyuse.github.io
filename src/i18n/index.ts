@@ -192,3 +192,7 @@ export function formatDate(date: Date, lang: Lang): string {
     timeZone: 'UTC',
   }).format(date);
 }
+
+export function serviceHref(lang: Lang): string {
+  return homeHref(lang) + 'service/';
+}

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/whayra-logo.png';
-import { getUI, homeHref, articlesHref, otherLang, type Lang } from '../i18n';
+import { getUI, homeHref, serviceHref, articlesHref, otherLang, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -77,6 +77,11 @@ const absolute = (href: string) => new URL(href, site).href;
           </a>
           <a
             class="site-nav__link"
+            href={serviceHref(lang)}
+            aria-current={pathname === serviceHref(lang) ? 'page' : undefined}
+          >Service</a>
+          <a
+            class="site-nav__link"
             href={articlesHref(lang)}
             aria-current={isArticles ? 'page' : undefined}
           >
@@ -120,9 +125,10 @@ const absolute = (href: string) => new URL(href, site).href;
             href={langSwitchHref}
             hreflang={altLang}
             lang={altLang}
-            aria-label={ui.switchLangAria}
+            aria-label={`${altLang.toUpperCase()} · ${ui.switchLangAria}`}
           >
-            {ui.switchLang}
+            <span class="switch-full">{ui.switchLang}</span>
+            <span class="switch-short">{altLang.toUpperCase()}</span>
           </a>
         </nav>
       </div>

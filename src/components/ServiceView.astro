@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { serviceHref, type Lang } from '../i18n';
+import { getService, linkedin, senaraUrl } from '../i18n/services';
+import ServiceIntro from './ServiceIntro.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = getService(lang);
+---
+<BaseLayout lang={lang} title={u.packages+' · Whayra Studio'} description={u.intro}
+  enHref={serviceHref('en')} idHref={serviceHref('id')}>
+  <ServiceIntro lang={lang} full />
+  <section class="wrap work" id="senara">
+    <p class="eyebrow">{u.featured} / Cinematic Immersive Experience</p>
+    <div class="project">
+      <div><h2>SENARA</h2><span>{u.project}</span></div>
+      <div><p>{u.projectIntro}</p>
+        {senaraUrl && <a class="visit" href={senaraUrl+lang+'/'} target="_blank" rel="noopener noreferrer">{u.visit} ↗</a>}
+      </div>
+    </div>
+    <div class="gallery">
+      {['home','villa','studio'].map((file,i) => (
+        <a href={'/senara/'+file+'.jpg'} aria-label={u.preview+' · '+u.shots[i]}>
+          <img loading="lazy" width="1536" height="960" src={'/senara/'+file+'.jpg'} alt={'SENARA · '+u.shots[i]} />
+          <span>{u.shots[i]} <span aria-hidden="true">↗</span></span>
+        </a>
+      ))}
+    </div>
+    <p class="caption">{u.caption}</p>
+    <dialog aria-label="SENARA">
+      <form method="dialog"><button>{u.close} ×</button></form>
+      <div class="preview"></div>
+    </dialog>
+  </section>
+  <section class="enquiry">
+    <div class="wrap"><h2>{u.cta}</h2>
+      <p>{u.prompt}</p>
+      <a class="visit" href={linkedin} target="_blank" rel="noopener noreferrer">{u.contact} ↗</a>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#senara dialog');
+  const slot = viewer?.querySelector('.preview');
+  if (viewer && slot && typeof viewer.showModal === 'function') {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.gallery a')) {
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const image=link.querySelector('img');
+        if (!image) return;
+        event.preventDefault();
+        slot.replaceChildren(image.cloneNode(true));
+        viewer.showModal();
+      };
+    }
+    viewer.onclick = e => { if (e.target===viewer) viewer.close() };
+  }
+</script>
+<style>
+  .work,.enquiry{padding-block:clamp(3rem,6vw,5rem)}
+  .project,.gallery{display:grid;grid-template-columns:1fr 1.25fr;gap:2rem}
+  .project{margin:1.6rem 0 2.5rem}
+  h2{font:400 clamp(2.8rem,6vw,4.5rem)/1 var(--serif);letter-spacing:-.035em;margin:0}
+  .project span,.caption,.gallery,.visit{font:500 .9rem/1.5 var(--sans)}
+  .project p,.enquiry p{font:1rem/1.7 var(--sans);color:var(--muted);margin:0 0 1rem;max-width:55ch}
+  .visit{font-weight:650;text-underline-offset:.4em}
+  .gallery{grid-template-columns:1fr 1fr;gap:1.6rem}
+  .gallery a{display:block;text-decoration:none}
+  .gallery a:first-child{grid-column:1/-1}
+  .gallery img,dialog img{display:block;width:100%;height:auto;border-radius:.3rem}
+  .gallery a>span{display:flex;justify-content:space-between;margin-top:.6rem}
+  .gallery a:hover{color:var(--accent)}
+  .caption{color:var(--muted);font-size:.84rem}
+  .enquiry{background:var(--card);border-top:1px solid var(--line)}
+  .enquiry h2{font-size:clamp(2rem,4vw,3.25rem);margin-bottom:1.2rem}
+  dialog{background:none;border:0;padding:0;width:min(96vw,134vh);overflow:auto}
+  dialog::backdrop{background:#071711e8}
+  form{text-align:right;margin-bottom:.5rem}
+  button{border:1px solid #fff7;border-radius:.25rem;background:var(--bg);color:var(--ink);cursor:pointer;font:500 1rem var(--sans);padding:.65rem 1rem}
+  @media(max-width:700px){.project,.gallery{grid-template-columns:1fr;gap:1.35rem}}
+</style>
