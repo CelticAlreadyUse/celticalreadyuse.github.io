@@ -1,55 +1,74 @@
 import type { Lang } from './index';
 
-export const linkedin = 'https://www.linkedin.com/in/kanisius-wahyu-1703122a1/';
+export const facebook = 'https://www.facebook.com/people/Whayra-Interactive/61597829203096/';
+const whatsapp = '6285254375150';
+export const phone = '+62 852-5437-5150';
 export const senaraUrl = 'https://senara-livid.vercel.app/';
 const prices = [
-  ['Essential Landing Page', '1–2'],
-  ['Business Website', '2.5–5'],
-  ['Professional Custom Website', '5–10'],
-  ['Premium Interactive Website', '10–20'],
-  ['Cinematic Immersive Experience', '20+'],
-];
+  ['Essential Landing Page', 2500000],
+  ['Business Website', 4000000],
+  ['Professional Custom Website', 7500000],
+  ['Premium Interactive Website', 12000000],
+  ['Cinematic Immersive Experience', 20000000],
+] as const;
+
+function chat(lang: Lang, plan?: string) {
+  const message = lang === 'id'
+    ? 'Halo Whayra Studio, saya ingin konsultasi tentang ' + (plan ? 'paket ' + plan : 'pembuatan website untuk bisnis saya') + '.'
+    : 'Hi Whayra Studio, I’d like to discuss ' + (plan ? 'the ' + plan + ' package' : 'a website for my business') + '.';
+  return 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(message);
+}
 
 const copy = {
   en: {
     serviceTitle: 'Find your', serviceFocus: 'package',
-    serviceIntro: 'Start with what visitors should be able to do. Explore five options, from a single campaign page to a guided 3D experience.',
+    serviceIntro: 'Compare five packages with first-year hosting, a standard .com domain, SSL, SEO and optimisation for AI search (GEO).',
     title: 'Web design &', emphasis: 'development',
     intro: 'I’m Kanisius Wahyu. Through Whayra Studio, I design and build websites that help customers explore your work, compare services and get in touch.',
-    packages: 'Website packages', browse: 'Compare packages', more: 'All services', contact: 'Discuss a project',
+    packages: 'Website packages', browse: 'Compare packages', more: 'All services', contact: 'Chat on WhatsApp',
     featured: 'Top project', project: 'Architecture studio', detail: 'View project', visit: 'Visit SENARA',
     projectIntro: 'For this architecture studio concept, visitors can walk through a villa in 3D, change its finishes and bring their choices into a consultation brief. The site is available in English, Indonesian and Arabic.',
     shots: ['Homepage','Interactive villa','Studio profile'],
     caption: 'Select a screenshot to enlarge it.', close: 'Close', preview: 'Enlarge screenshot',
-    estimate: 'Prices are estimates in Indonesian rupiah. The final quote depends on content, features and integrations.',
+    from: 'From', chat: 'Ask on WhatsApp', included: 'Included in every package',
+    basics: 'One standard .com domain, hosting and SSL for the first year. Every site adapts to mobile and desktop screens.',
+    terms: 'Renewals are billed separately from year two. The final quote depends on content, features and integrations.',
+    geoTitle: 'SEO and visibility in AI search',
+    geoBody: 'Search engine optimisation (SEO) helps search engines find and understand your website. Generative engine optimisation (GEO) makes your business information and answers easier for AI search tools to reference.',
+    geoLimit: 'Google AI Overviews and ChatGPT Search decide which sources to show. Inclusion and rankings cannot be guaranteed.',
     scope: [
-      ['A single page for one offer or campaign.', 'Mobile layout, key benefits, FAQs and a direct enquiry button. Includes basic on-page SEO and image optimisation.'],
-      ['A company profile that helps customers understand your business.', 'A homepage, services, company story, selected work and a contact page, with navigation and enquiry forms.'],
-      ['A custom site for a brand with a growing portfolio.', 'A tailored visual system, editable content, project templates and analytics for tracking enquiries.'],
-      ['An interactive site for products or services that need a closer look.', 'Guided comparisons, motion and a custom enquiry flow. Choose a calculator, booking flow or interactive catalogue to suit your business.'],
-      ['An immersive showcase for architecture, property or premium products.', 'Art direction, cinematic motion and a custom interactive scene. SENARA demonstrates a 3D walkthrough with material choices and a consultation flow.'],
+      ['Promote a single offer or campaign.', 'One responsive landing page', 'Offer highlights and FAQs', 'Direct WhatsApp enquiries', 'Optimised images and on-page SEO', 'GEO basics and crawler access checks'],
+      ['Introduce your business and its work.', 'Home, about and service pages', 'Portfolio and contact page', 'Enquiry form and WhatsApp', 'Page titles and internal links', 'GEO with structured business information'],
+      ['Manage a portfolio that changes regularly.', 'Custom visual design', 'Editable content with a CMS', 'Reusable project templates', 'Enquiry analytics', 'Technical SEO and GEO with service FAQs'],
+      ['Help customers explore and compare options.', 'Guided product comparisons', 'Custom animations', 'Calculator, booking flow or interactive catalogue', 'Tailored enquiry form', 'SEO and GEO with readable product details'],
+      ['Show a property, design or product in 3D.', 'Art direction and cinematic motion', 'Custom interactive 3D scene', 'Guided tour and material choices', 'Project consultation flow', 'SEO and GEO with text descriptions of the 3D experience'],
     ],
-    cta: 'Have a project in mind?', prompt: 'Send me your business name, the goal of the website and your preferred launch date on LinkedIn.',
+    cta: 'Have a project in mind?', prompt: 'Tell me about your business, the goal of the website and your preferred launch date on WhatsApp.',
   },
   id: {
     serviceTitle: 'Pilih paket', serviceFocus: 'website',
-    serviceIntro: 'Apa yang perlu dilakukan pengunjung di website Anda? Bandingkan lima pilihan, dari halaman promosi hingga tur interaktif 3D.',
+    serviceIntro: 'Bandingkan lima paket dengan domain .com standar, hosting dan SSL tahun pertama, SEO, serta optimasi pencarian AI (GEO).',
     title: 'Jasa pembuatan', emphasis: 'website',
     intro: 'Saya Kanisius Wahyu. Lewat Whayra Studio, saya merancang dan membangun website agar calon pelanggan bisa melihat karya Anda, membandingkan layanan, dan menghubungi Anda.',
-    packages: 'Paket website', browse: 'Bandingkan paket', more: 'Semua layanan', contact: 'Diskusikan proyek',
+    packages: 'Paket website', browse: 'Bandingkan paket', more: 'Semua layanan', contact: 'Chat WhatsApp',
     featured: 'Top project', project: 'Studio arsitektur', detail: 'Lihat proyek', visit: 'Kunjungi SENARA',
     projectIntro: 'Dalam proyek konsep studio arsitektur ini, pengunjung bisa menjelajahi vila dalam 3D, mengganti material, dan membawa pilihannya ke ringkasan konsultasi. Situs tersedia dalam bahasa Indonesia, Inggris, dan Arab.',
     shots: ['Beranda','Vila interaktif','Profil studio'],
     caption: 'Pilih tangkapan layar untuk memperbesar.', close: 'Tutup', preview: 'Perbesar tangkapan layar',
-    estimate: 'Harga berupa perkiraan. Penawaran akhir mengikuti kebutuhan konten, fitur, dan integrasi.',
+    from: 'Mulai', chat: 'Tanya via WhatsApp', included: 'Termasuk di semua paket',
+    basics: 'Satu domain .com standar, hosting, dan SSL untuk tahun pertama. Tampilan website menyesuaikan layar HP dan desktop.',
+    terms: 'Mulai tahun kedua, biaya perpanjangan ditagih terpisah. Harga akhir mengikuti kebutuhan konten, fitur, dan integrasi.',
+    geoTitle: 'SEO dan visibilitas di pencarian AI',
+    geoBody: 'SEO membantu mesin pencari menemukan dan memahami website Anda. Dengan Generative Engine Optimization (GEO), kami menyusun informasi bisnis dan jawaban atas pertanyaan pelanggan agar lebih mudah dirujuk dalam pencarian AI.',
+    geoLimit: 'Google AI Overviews dan ChatGPT Search menentukan sendiri sumber yang ditampilkan. Kami tidak menjamin peringkat atau kemunculan di jawaban AI.',
     scope: [
-      ['Satu halaman untuk satu penawaran atau kampanye.', 'Tampilan responsif, manfaat utama, tanya jawab, dan tombol untuk menghubungi bisnis Anda. Termasuk SEO dasar dan optimasi gambar.'],
-      ['Profil perusahaan yang memperkenalkan bisnis Anda.', 'Beranda, layanan, cerita perusahaan, portofolio pilihan, dan halaman kontak, lengkap dengan navigasi dan formulir pertanyaan.'],
-      ['Website khusus untuk bisnis dengan portofolio yang terus berkembang.', 'Identitas visual yang disesuaikan, konten yang bisa Anda kelola, templat proyek, dan analitik untuk melacak permintaan pelanggan.'],
-      ['Website interaktif untuk produk atau layanan yang perlu dilihat lebih dekat.', 'Perbandingan produk, animasi, dan alur permintaan khusus. Pilih kalkulator, alur reservasi, atau katalog interaktif sesuai kebutuhan.'],
-      ['Presentasi imersif untuk arsitektur, properti, atau produk premium.', 'Arahan visual, animasi sinematik, dan pengalaman interaktif khusus. SENARA mencontohkan tur 3D, pilihan material, dan alur konsultasi.'],
+      ['Untuk promosi satu produk atau kampanye.', 'Satu halaman promosi responsif', 'Manfaat produk dan tanya jawab', 'Tombol kontak WhatsApp', 'Optimasi gambar dan SEO halaman', 'GEO dasar dan pemeriksaan akses mesin pencari'],
+      ['Untuk memperkenalkan bisnis dan karya Anda.', 'Beranda, profil, dan layanan', 'Halaman portofolio dan kontak', 'Formulir pertanyaan dan WhatsApp', 'Optimasi judul dan tautan internal', 'GEO dengan data bisnis terstruktur'],
+      ['Untuk portofolio yang rutin diperbarui.', 'Desain khusus sesuai identitas bisnis', 'Pengelolaan konten lewat CMS', 'Templat halaman proyek', 'Analitik permintaan pelanggan', 'SEO teknis dan GEO dengan tanya jawab layanan'],
+      ['Untuk pelanggan yang perlu membandingkan pilihan.', 'Perbandingan produk terpandu', 'Animasi khusus', 'Pilihan kalkulator, reservasi, atau katalog interaktif', 'Formulir sesuai alur bisnis', 'SEO dan GEO untuk detail produk dalam teks'],
+      ['Untuk menampilkan properti, desain, atau produk dalam 3D.', 'Arahan visual dan animasi sinematik', 'Adegan 3D interaktif khusus', 'Tur terpandu dan pilihan material', 'Alur konsultasi proyek', 'SEO dan GEO dengan deskripsi teks untuk konten 3D'],
     ],
-    cta: 'Punya rencana proyek?', prompt: 'Ceritakan nama bisnis, tujuan website, dan target peluncuran Anda lewat LinkedIn.',
+    cta: 'Punya rencana proyek?', prompt: 'Ceritakan nama bisnis, tujuan website, dan target peluncuran Anda lewat WhatsApp.',
   },
 };
 
@@ -57,11 +76,12 @@ export function getService(lang: Lang) {
   const ui = copy[lang];
   return {
     ...ui,
+    whatsapp: chat(lang),
     plans: prices.map(([name, cost], index) => ({
-      name,
-      price: lang === 'id' ? 'Rp' + cost.replace('.', ',').replace('+', '') + ' juta' + (cost.endsWith('+') ? '+' : '')
-        : 'IDR ' + cost.replace('+', '') + ' million' + (cost.endsWith('+') ? '+' : ''),
-      intro: ui.scope[index][0], detail: ui.scope[index][1],
+      name, cost, whatsapp: chat(lang, name),
+      price: lang === 'id' ? 'Rp' + (cost / 1e6).toLocaleString('id-ID') + ' juta'
+        : 'IDR ' + (cost / 1e6) + ' million',
+      intro: ui.scope[index][0], features: ui.scope[index].slice(1),
     })),
   };
 }

@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { serviceHref, type Lang } from '../i18n';
-import { getService, linkedin, senaraUrl } from '../i18n/services';
+import { facebook, getService, phone, senaraUrl } from '../i18n/services';
 import ServiceIntro from './ServiceIntro.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = getService(lang);
 ---
-<BaseLayout lang={lang} title={u.packages+' · Whayra Studio'} description={u.intro}
+<BaseLayout lang={lang} title={u.packages+' · Whayra Studio'} description={u.serviceIntro}
   enHref={serviceHref('en')} idHref={serviceHref('id')}>
   <ServiceIntro lang={lang} full />
   <section class="wrap work" id="senara">
@@ -35,7 +35,10 @@ const u = getService(lang);
   <section class="enquiry">
     <div class="wrap"><h2>{u.cta}</h2>
       <p>{u.prompt}</p>
-      <a class="visit" href={linkedin} target="_blank" rel="noopener noreferrer">{u.contact} ↗</a>
+      <div class="contact-links">
+        <a class="visit" href={u.whatsapp} target="_blank" rel="noopener noreferrer">{u.contact} · {phone} ↗</a>
+        <a class="visit" href={facebook} target="_blank" rel="noopener noreferrer">Facebook · Whayra Interactive ↗</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -71,6 +74,7 @@ const u = getService(lang);
   .gallery a>span{display:flex;justify-content:space-between;margin-top:.6rem}
   .gallery a:hover{color:var(--accent)}
   .caption{color:var(--muted);font-size:.84rem}
+  .contact-links{display:flex;flex-wrap:wrap;gap:1rem 2rem}
   .enquiry{background:var(--card);border-top:1px solid var(--line)}
   .enquiry h2{font-size:clamp(2rem,4vw,3.25rem);margin-bottom:1.2rem}
   dialog{background:none;border:0;padding:0;width:min(96vw,134vh);overflow:auto}

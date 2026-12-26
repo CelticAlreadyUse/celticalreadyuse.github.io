@@ -1,10 +1,25 @@
 ---
 import { serviceHref, type Lang } from '../i18n';
-import { getService, linkedin, senaraUrl } from '../i18n/services';
+import { getService, senaraUrl } from '../i18n/services';
 interface Props { lang: Lang; full?: boolean }
 const {lang,full=false}=Astro.props;
 const u=getService(lang);
 const project=serviceHref(lang)+'#senara';
+const catalog = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: u.packages,
+  url: new URL(serviceHref(lang), Astro.site).href,
+  itemListElement: u.plans.map((plan,i) => ({
+    '@type':'Offer',
+    url:new URL(serviceHref(lang)+'#package-'+(i+1), Astro.site).href,
+    priceSpecification:{'@type':'PriceSpecification', minPrice:plan.cost, priceCurrency:'IDR'},
+    itemOffered:{
+      '@type':'Service', name:plan.name, description:[plan.intro,...plan.features,u.basics,u.terms].join(' '),
+      provider:{'@type':'Organization', name:'Whayra Studio', url:Astro.site?.href},
+    },
+  })),
+};
 ---
 <section class="wrap lead">
   <div>
@@ -13,7 +28,7 @@ const project=serviceHref(lang)+'#senara';
     <p class="description">{full?u.serviceIntro:u.intro}</p>
     <div class="actions">
       <a class="primary" href={full?'#packages':serviceHref(lang)+'#packages'}>{u.browse} <span aria-hidden="true">{full?'↓':'→'}</span></a>
-      <a href={linkedin} target="_blank" rel="noopener noreferrer">{u.contact} ↗</a>
+      <a href={u.whatsapp} target="_blank" rel="noopener noreferrer">{u.contact} ↗</a>
     </div>
   </div>
   <figure>
@@ -33,46 +48,46 @@ const project=serviceHref(lang)+'#senara';
       <h2>{u.packages}</h2>
       {!full && <a href={serviceHref(lang)+'#packages'}>{u.more} →</a>}
     </div>
-    {u.plans.map((plan,i)=>(
-      full ? <details id={'package-'+(i+1)} open={i===0}>
-        <summary>
-          <span class="num">0{i+1}</span><span class="name">{plan.name}</span>
-          <span class="price">{plan.price}</span><span class="icon" aria-hidden="true"></span>
-        </summary>
-        <div class="inside"><strong>{plan.intro}</strong><p>{plan.detail}</p>
-          {i===4 && <a href="#senara">{u.detail} · SENARA ↓</a>}
-        </div>
-      </details> :
-        <a class="row" href={serviceHref(lang)+'#package-'+(i+1)}>
-          <span class="num">0{i+1}</span><span class="name">{plan.name}</span>
-          <span class="price">{plan.price}</span><span aria-hidden="true">→</span>
-        </a>
-    ))}
-    <p class="note">{u.estimate}</p>
+    <div class="benefits">
+      <h3>{u.included}</h3>
+      <p>{u.basics}</p>
+      <p>{u.terms}</p>
+    </div>
+    <div class="offers">
+      {u.plans.map((plan,i)=>(
+        <article id={'package-'+(i+1)} aria-labelledby={'plan-'+i}>
+          <h3 id={'plan-'+i} lang="en">{plan.name}</h3>
+          <p class="price">{u.from} <strong>{plan.price}</strong></p>
+          <p class="purpose">{plan.intro}</p>
+          <ul>
+            {plan.features.map(item=><li>{item}</li>)}
+          </ul>
+          <div class="buttons">
+            <a class="chat" href={plan.whatsapp} target="_blank" rel="noopener noreferrer"
+              aria-label={u.chat+' · '+plan.name}>{u.chat} <span aria-hidden="true">↗</span></a>
+            {i===4 && <a href={project}>{u.detail} · SENARA ↓</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+    <aside class="geo">
+      <h3>{u.geoTitle}</h3>
+      <p>{u.geoBody}</p>
+      <p>{u.geoLimit}</p>
+    </aside>
   </div>
 </section>
-<script>
-  function revealPlan() {
-    if (!location.hash.startsWith('#package-')) return;
-    const item=document.getElementById(location.hash.slice(1));
-    if (item instanceof HTMLDetailsElement && item.closest('#packages')) {
-      item.open=true;
-      item.scrollIntoView({block:'nearest'});
-    }
-  }
-  revealPlan();
-  window.addEventListener('hashchange',revealPlan);
-</script>
+{full && <script type="application/ld+json" is:inline set:html={JSON.stringify(catalog).replaceAll('<','\\u003c')} />}
 <style>
   .lead {display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(3rem,6vw,5.6rem)}
   h1,h2{margin:0;font-family:var(--serif);letter-spacing:-.047em;line-height:1.04;font-weight:400}
   h1{font-size:clamp(2.9rem,5.55vw,3.75rem)}
   h1 em{color:var(--accent)}
   .eyebrow span{margin:0 .42rem;color:var(--muted)}
-  .description,.inside{font:1rem/1.65 var(--sans);color:var(--muted);max-width:56ch}
+  .description{font:1rem/1.65 var(--sans);color:var(--muted);max-width:56ch}
   .description{margin-block:1.25rem 1.7rem}
   .actions,figcaption,.heading{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-  .actions,.heading a,figcaption,.inside a{font:600 .85rem/1.55 var(--sans)}
+  .actions,.heading a,figcaption{font:600 .85rem/1.55 var(--sans)}
   .primary{background:var(--ink);color:var(--bg);border-radius:.32rem;padding:.82rem 1.05rem;text-decoration:none}
   .primary span{margin-left:.45rem}
   .primary:hover{background:var(--accent)}
@@ -87,24 +102,49 @@ const project=serviceHref(lang)+'#senara';
   .plans{background:var(--card);border-block:1px solid var(--line);padding-block:clamp(2.6rem,5vw,4.5rem)}
   h2{font-size:clamp(2rem,4vw,2.8rem)}
   .heading{padding-bottom:1.85rem}
-  details,.row{border-top:1px solid var(--line)}
-  summary,.row{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2rem 1fr auto 1.4rem;align-items:center;gap:1rem;padding-block:1.25rem;text-decoration:none}
-  summary::-webkit-details-marker{display:none}
-  .name{font-size:clamp(1.2rem,2.5vw,1.57rem);line-height:1.25;letter-spacing:-.02em}
-  .num,.price{font:500 .9rem var(--sans);font-variant-numeric:tabular-nums}
-  summary:hover,.row:hover,details[open] .name{color:var(--accent)}
-  .icon::after{content:'+';font:1.35rem var(--sans)}
-  details[open] .icon::after{content:'−'}
-  .inside{padding:0 0 1.65rem;margin-inline-start:3.2rem;max-width:65ch}
-  .inside strong,.inside a{color:var(--ink)}
-  .inside p{margin:.4rem 0}
-  .note{margin:0;border-top:1px solid var(--line);padding-top:1.25rem;font:.87rem/1.65 var(--sans);color:var(--muted)}
+  .plans>.wrap{max-width:74rem}
+  .benefits,.geo,.offers{font:400 .95rem/1.56 var(--sans)}
+  .benefits {border-inline-start:3px solid var(--accent);padding-inline-start:1.1rem;margin-bottom:1.8rem}
+  .benefits h3{font:650 1rem/1.45 var(--sans);margin:0 0 .3rem}
+  .benefits p,.geo p{margin:.28rem 0;color:var(--muted)}
+  .benefits p:last-child,.geo p:last-child{font-size:.875rem}
+  .offers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.1rem}
+  article{grid-column:span 2;display:flex;flex-direction:column;min-width:0;scroll-margin-top:1rem;
+    padding:clamp(1.25rem,2.1vw,1.85rem);background:var(--bg);border:1px solid var(--line);border-radius:.6rem}
+  article:nth-child(n+4){grid-column:span 3}
+  article:last-child{background:#203330;color:#fffefa;--muted:#d5e0d8;--accent:#efb08e;--line:#52665c}
+  article:target{outline:2px solid var(--accent);outline-offset:2px}
+  article h3,.geo h3{font:400 clamp(1.45rem,2.1vw,1.83rem)/1.14 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}
+  .price{margin:.85rem 0 .3rem;color:var(--muted);font-size:.9rem}
+  .price strong{display:inline-block;font:500 clamp(1.55rem,2.35vw,2rem)/1.2 var(--serif);letter-spacing:-.035em;color:var(--accent)}
+  .purpose{margin:.35rem 0 0;color:var(--muted)}
+  ul{list-style:none;margin:1.1rem 0 1.5rem;padding:1.1rem 0 0;border-top:1px solid var(--line);display:grid;gap:.65rem}
+  li{position:relative;padding-inline-start:1.55rem}
+  li::before{content:"";position:absolute;top:.38rem;left:.2rem;width:.36rem;height:.67rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:auto;font:600 .865rem/1.35 var(--sans)}
+  .chat{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;min-height:46px;flex:1 0 auto;max-width:100%;background:var(--ink);color:var(--bg);border-radius:.32rem;text-decoration:none}
+  article:last-child .chat{background:#fffefa;color:#203330}
+  .chat:hover{background:var(--accent)}
+  article:last-child .chat:hover{background:#efb08e}
+  .geo{margin-top:2.5rem;max-width:77ch}
+  .geo h3{margin-bottom:.9rem}
+  .geo p:last-child{margin-top:.8rem}
+  @media(min-width:981px){
+    article:nth-child(-n+3) h3{min-height:2.28em}
+    .purpose{min-height:3.12em}
+  }
+  @media(min-width:701px) and (max-width:980px){
+    article:nth-child(n){grid-column:span 3}
+    article:last-child{grid-column:span 6}
+  }
+  @media(max-width:700px){
+    .offers{grid-template-columns:minmax(0,1fr)}
+    article:nth-child(n){grid-column:auto}
+    .plans>.wrap{padding-inline:1rem}
+  }
   @media(max-width:820px){.lead{grid-template-columns:1fr;gap:2.3rem}.lead h1{max-width:16ch;font-size:clamp(2.55rem,8.3vw,4rem)}}
   @media(max-width:600px){
     .lead{padding-block:2.5rem}
-    summary,.row{grid-template-columns:1.65rem 1fr 1rem;gap:.5rem}
-    .price{grid-column:2;grid-row:2;color:var(--muted)}
-    .inside{margin-inline-start:2.15rem;font-size:.95rem}
     .heading,figcaption,.actions{gap:.8rem}
     .actions{font-size:.81rem}
     .primary{padding:.78rem}

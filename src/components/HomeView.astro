@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from './PostCard.astro';
 import { articlesHref, getUI, homeHref, type Lang } from '../i18n';
 import { getPosts } from '../lib/posts';
-import { getService } from '../i18n/services';
+import { facebook, getService } from '../i18n/services';
 
 interface Props {
   lang: Lang;
@@ -34,6 +34,9 @@ const githubUrl = 'https://github.com/CelticAlreadyUse';
           <h2 class="home-section-title home-about__title">{ui.home.aboutTitle}</h2>
           <p class="home-about__role">{ui.home.role}</p>
           <ul class="home-profile-links" aria-label={ui.home.linksTitle}>
+            <li>
+              <a href={facebook} target="_blank" rel="noopener noreferrer">Facebook · Whayra Interactive</a>
+            </li>
             <li>
               <a href={linkedinUrl} rel="me noopener noreferrer" target="_blank">LinkedIn</a>
             </li>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { facebook } from '../i18n/services';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/whayra-logo.png';
 import { getUI, homeHref, serviceHref, articlesHref, otherLang, type Lang } from '../i18n';
@@ -139,6 +140,7 @@ const absolute = (href: string) => new URL(href, site).href;
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
         <span>{ui.footer}</span>
+        <a href={facebook} target="_blank" rel="noopener noreferrer">Facebook · Whayra Interactive</a>
         <a
           href="https://www.linkedin.com/in/kanisius-wahyu-1703122a1/"
           rel="me noopener noreferrer"
