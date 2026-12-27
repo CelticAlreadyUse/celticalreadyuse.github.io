@@ -2,11 +2,45 @@
 import type { Lang } from '../i18n';
 import { getService, phone, facebook } from '../i18n/services';
 import { studio } from '../i18n/studio';
+import { care } from '../i18n/care';
+import { money } from '../lib/pricing';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = studio[lang];
 const u = getService(lang);
+const id = lang === 'id';
+function enquiry(name: string) {
+  const url = new URL(u.whatsapp);
+  url.searchParams.set('text', id
+    ? 'Halo Whayra Interactive, saya ingin konsultasi paket bulanan ' + name + ' untuk website saya.'
+    : 'Hi Whayra Interactive, I’d like to discuss the monthly ' + name + ' plan for my website.');
+  return url.href;
+}
 ---
+<section class="section-border" id="seo">
+  <div class="wrap studio">
+    <p class="eyebrow">{id ? 'Layanan bulanan' : 'Monthly services'}</p>
+    <h2>{id ? 'Optimasi SEO bulanan' : 'Monthly SEO'}</h2>
+    <p class="copy">{id
+      ? 'Setiap paket website sudah mencakup SEO awal. Setelah website tayang, saya bisa memantau cara pelanggan menemukan bisnis Anda di Google dan memperbaiki halaman yang mereka kunjungi. Anda juga bisa mulai dengan website yang sudah ada.'
+      : 'Every website package includes initial SEO. After launch, I can track how customers find you on Google and improve the pages they visit. You can also start with an existing site.'}</p>
+    <div class="care">
+      {care.map(plan => (
+        <article>
+          <h3>{plan.name}</h3>
+          <p><strong>{money(lang,plan.price)}</strong>{id ? ' / bulan' : ' / month'}</p>
+          <ul>{plan[lang].map(item => <li>{item}</li>)}</ul>
+          <a class="text-link" href={enquiry(plan.name)} target="_blank" rel="noopener noreferrer">
+            {id ? 'Bahas ' : 'Discuss '}{plan.name} ↗
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="copy terms">{id
+      ? 'Jumlah di atas berlaku per bulan. Biaya iklan dan publikasi berbayar terpisah. Pemilik situs menentukan apakah mereka akan memasang tautan. Saya tidak menjamin jumlah backlink atau posisi tertentu di Google.'
+      : 'All quantities are monthly. Ads and paid placements cost extra. Publishers decide whether to link to your site. Backlink counts and Google rankings are not guaranteed.'}</p>
+  </div>
+</section>
 <section class="section-border" id="faq">
   <div class="wrap studio split">
     <div><p class="eyebrow">FAQ</p><h2>{t.faq}</h2></div>
@@ -26,6 +60,17 @@ const u = getService(lang);
   </div>
 </section>
 <style>
+  .care {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:2rem 0;font:1rem/1.6 var(--sans)}
+  .care article {display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:1.25rem}
+  .care h3 {font:400 1.85rem/1.2 var(--serif);margin:0}
+  .care p {margin:.5rem 0;color:var(--accent)}
+  .care ul {margin:.75rem 0 1.5rem;padding-left:1.1rem;color:var(--muted)}
+  .care li+li {margin-top:.8rem}
+  .care li::marker {color:var(--accent)}
+  .care a {margin-top:auto;align-self:flex-start}
+  .terms {font-size:.9rem}
+  @media(max-width:800px){.care{grid-template-columns:1fr}}
+
   .section-border {border-top:1px solid var(--line)}
   dl {margin:0}
   dl div+div {padding-top:1.1rem;border-top:1px solid var(--line)}
