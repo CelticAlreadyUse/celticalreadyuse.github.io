@@ -42,6 +42,19 @@ const absolute = (href: string) => new URL(href, site).href;
     ))}
     <script is:inline define:vars={{ idHref, enHref }}>
       (() => {
+        // Start Meta Pixel only on the destination page after language selection.
+        const trackPage = () => {
+          !function(f,b,e,v,n,t,s){
+            if(f.fbq)return;
+            n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;
+            n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+            t=b.createElement(e);t.async=!0;t.src=v;
+            s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+          }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          window.fbq('init', '1470061298450285');
+          window.fbq('track', 'PageView');
+        };
         const key = 'whayra.lang';
         const here = new URL(location.href);
         const requested = here.searchParams.get('lang');
@@ -57,6 +70,7 @@ const absolute = (href: string) => new URL(href, site).href;
         const route = lang => {
           const path = lang === 'id' ? idHref : enHref;
           if (path && path !== here.pathname) location.replace(path + here.search + here.hash);
+          else trackPage();
         };
         if (explicit) {
           save(requested, true);
@@ -64,11 +78,12 @@ const absolute = (href: string) => new URL(href, site).href;
           if ((requested === 'id' ? idHref : enHref) === here.pathname) {
             here.searchParams.delete('lang');
             history.replaceState(history.state, '', here);
+            trackPage();
           } else route(requested);
           return;
         }
         // /id/ is an explicit Indonesian link. Detect the region on unprefixed entry URLs only.
-        if (here.pathname === idHref || !idHref || !enHref) return;
+        if (here.pathname === idHref || !idHref || !enHref) return trackPage();
         const choice = read(true) || read(false);
         if (choice) return route(choice);
 
@@ -92,7 +107,7 @@ const absolute = (href: string) => new URL(href, site).href;
           return country === 'ID' ? 'id' : 'en';
         }).catch(fallback).then(lang => {
           clearTimeout(timer);
-          if (navigating || read(true)) return;
+          if (navigating || read(true)) return trackPage();
           save(lang, false);
           route(lang);
         });
@@ -127,6 +142,9 @@ const absolute = (href: string) => new URL(href, site).href;
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
+    <noscript>
+      <img height="1" width="1" hidden alt="" src="https://www.facebook.com/tr?id=1470061298450285&amp;ev=PageView&amp;noscript=1" />
+    </noscript>
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
     <header class="site-header">
       <div class="wrap site-header__inner">
