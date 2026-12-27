@@ -774,6 +774,7 @@ img {
 }
 
 .prose a {
+  overflow-wrap:anywhere;
   text-decoration: underline;
 }
 
@@ -911,6 +912,7 @@ img {
 }
 
 .switch-short {display:none}
+.language-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width: 600px) {
   .switch-short { display: inline }
   .switch-full { display: none }
@@ -924,3 +926,13 @@ img {
   .site-nav { gap: .47rem; font-size: .78rem }
   .brand { width: 2rem; height: 2rem }
 }
+
+/* Shared editorial rhythm for studio pages */
+.site-header__inner, .site-footer__inner, .studio {max-width:74rem}
+.studio {padding-block:clamp(3rem,6vw,5.5rem)}
+.studio h2 {font:400 clamp(2rem,3.8vw,3.15rem)/1.06 var(--serif);letter-spacing:-.04em;text-wrap:balance;margin:0 0 1.2rem}
+.studio .copy {margin:0 0 1rem;font:400 1rem/1.65 var(--sans);max-width:61ch;color:var(--muted)}
+.split {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(2rem,6vw,6rem)}
+.studio .links {display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
+@media(max-width:760px){.split{grid-template-columns:1fr;gap:1rem}}
+@media(max-width:420px){.studio{padding-inline:1.15rem}}

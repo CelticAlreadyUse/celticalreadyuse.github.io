@@ -1,230 +1,126 @@
 ---
-import ServiceIntro from './ServiceIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceIntro from './ServiceIntro.astro';
+import Consultation from './Consultation.astro';
 import PostCard from './PostCard.astro';
-import { articlesHref, getUI, homeHref, type Lang } from '../i18n';
+import { articleHref, articlesHref, getUI, homeHref, serviceHref, type Lang } from '../i18n';
 import { getPosts } from '../lib/posts';
-import { facebook, getService } from '../i18n/services';
-
-interface Props {
-  lang: Lang;
-}
-
+import { getService, senaraUrl } from '../i18n/services';
+import { studio } from '../i18n/studio';
+interface Props {lang: Lang}
 const { lang } = Astro.props;
 const ui = getUI(lang);
-const posts = await getPosts(lang);
-const latest = posts.slice(0, 3);
-const linkedinUrl = 'https://www.linkedin.com/in/kanisius-wahyu-1703122a1/';
-const githubUrl = 'https://github.com/CelticAlreadyUse';
+const u = getService(lang);
+const t = studio[lang];
+const latest = (await getPosts(lang)).slice(0,3);
+const service = serviceHref(lang);
+const caseLink = articleHref(lang,'senara');
 ---
-
-<BaseLayout
-  lang={lang}
-  title={`Whayra Studio · ${getService(lang).title} ${getService(lang).emphasis} · Kanisius Wahyu`}
-  description={getService(lang).intro}
-  enHref={homeHref('en')}
-  idHref={homeHref('id')}
->
+<BaseLayout lang={lang} title={`Whayra Interactive · ${lang==='id'?'Jasa pembuatan website':'Web design & development'} · Kanisius Wahyu`}
+  description={u.intro} enHref={homeHref('en')} idHref={homeHref('id')}>
   <ServiceIntro lang={lang} />
-
-  <section id="about" class="home-about">
-    <div class="wrap">
-      <div class="home-about__grid">
-        <div class="home-about__side">
-          <h2 class="home-section-title home-about__title">{ui.home.aboutTitle}</h2>
-          <p class="home-about__role">{ui.home.role}</p>
-          <ul class="home-profile-links" aria-label={ui.home.linksTitle}>
-            <li>
-              <a href={facebook} target="_blank" rel="noopener noreferrer">Facebook · Whayra Interactive</a>
-            </li>
-            <li>
-              <a href={linkedinUrl} rel="me noopener noreferrer" target="_blank">LinkedIn</a>
-            </li>
-            <li>
-              <a href={githubUrl} rel="me noopener noreferrer" target="_blank">GitHub</a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="home-about__copy">
-          {ui.home.about.map((paragraph) => <p>{paragraph}</p>)}
-
-          <dl class="home-facts">
-            {ui.home.facts.map((fact) => (
-              <div class="home-facts__item">
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <h3 class="home-topics-title">{ui.home.topicsTitle}</h3>
-          <ul class="home-topics">
-            {ui.home.topics.map((topic) => <li>{topic}</li>)}
-          </ul>
-        </div>
+  <section id="packages" class="tinted">
+    <div class="wrap studio split">
+      <div class="guide">
+        <p class="eyebrow">{t.pricing}</p>
+        <h2>{t.question}</h2>
+        <p class="copy">{t.guidance}</p>
+        <a class="text-link" href={service+'#packages'}>{t.compare} →</a>
+      </div>
+      <div>
+        {u.plans.map((plan,i) => (
+          <article id={'package-'+(i+1)}>
+            <span class="index" aria-hidden="true">0{i+1}</span>
+            <div>
+              <h3>{t.situations[i][0]}</h3>
+              <p class="copy">{t.situations[i][1]}</p>
+              <a class="plan" href={service+'#package-'+(i+1)}>
+                <span lang="en">{plan.name}</span>
+                <strong>{u.from} {plan.price} <span aria-hidden="true">→</span></strong>
+              </a>
+            </div>
+          </article>
+        ))}
+        <div class="terms"><b>{u.included}</b><p>{u.basics} {u.terms}</p></div>
       </div>
     </div>
   </section>
 
-  <section class="home-latest">
-    <div class="wrap">
-      <div class="home-latest__head">
-        <h2 class="home-section-title">{ui.home.latestTitle}</h2>
-        <a class="text-link" href={articlesHref(lang)}>{ui.home.allArticles}</a>
-      </div>
-      {latest.length > 0 ? (
-        <div class="post-list">
-          {latest.map((post) => <PostCard post={post} layout="row" />)}
+  <section id="case-study">
+    <div class="wrap studio case">
+      <a href={caseLink}><img src="/senara/villa.jpg" alt={'SENARA · '+u.shots[1]} width="1536" height="960" loading="lazy" /></a>
+      <div>
+        <p class="eyebrow">SENARA / {u.featured}</p>
+        <h2>{t.caseTitle}</h2>
+        <p class="copy">{t.caseCopy}</p>
+        <div class="links">
+          <a class="text-link" href={caseLink}>{t.story} →</a>
+          <a class="text-link" href={senaraUrl+lang+'/'} target="_blank" rel="noopener noreferrer">{u.visit} ↗</a>
         </div>
-      ) : (
-        <p>{ui.articles.empty}</p>
+      </div>
+    </div>
+  </section>
+  <section id="search" class="search">
+    <div class="wrap studio split">
+      <div><p class="eyebrow">{t.find}</p><h2>{t.search}</h2></div>
+      <div>
+        <p class="copy">{t.example}</p>
+        <p class="copy">{u.geoLimit}</p>
+        <a class="text-link" href={articleHref(lang,'seo-geo')}>{t.guide} →</a>
+      </div>
+    </div>
+  </section>
+  <section id="process" class="wrap studio">
+    <p class="eyebrow">{t.process}</p>
+    <h2>{t.checkpoints}</h2>
+    <ol>
+      {t.steps.map(([title,body],i)=>
+        <li><span class="index" aria-hidden="true">0{i+1}</span><h3>{title}</h3><p class="copy">{body}</p></li>
       )}
+    </ol>
+  </section>
+  <section class="tinted" id="about">
+    <div class="wrap studio split">
+      <div>
+        <p class="eyebrow">{t.personal}</p>
+        <h2>Kanisius Wahyu</h2>
+        <div class="links">
+          <a class="text-link" href="https://www.linkedin.com/in/kanisius-wahyu-1703122a1/" rel="me noopener noreferrer" target="_blank">LinkedIn ↗</a>
+          <a class="text-link" href="https://github.com/CelticAlreadyUse" rel="me noopener noreferrer" target="_blank">GitHub ↗</a>
+        </div>
+      </div>
+      <div><p class="copy">{t.about}</p><p class="copy">{t.approach}</p></div>
     </div>
   </section>
+  <section class="wrap studio" id="insights">
+    <div class="section-heading"><h2>{t.insights}</h2><a class="text-link" href={articlesHref(lang)}>{ui.home.allArticles} →</a></div>
+    <div class="post-list">{latest.map(post => <PostCard post={post} layout="row" />)}</div>
+  </section>
+  <Consultation lang={lang} />
 </BaseLayout>
-
 <style>
-  .home-section-title {
-    max-width: 26ch;
-    margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
-    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-  }
-
-  .home-about {
-    padding-block: clamp(2.75rem, 5vw, 4rem);
-    border-top: 1px solid var(--line);
-  }
-
-  .home-about__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
-  }
-
-  .home-about__title {
-    margin-bottom: 0.75rem;
-  }
-
-  .home-about__role {
-    margin: 0 0 1.1rem;
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  .home-profile-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-family: var(--sans);
-    font-size: 0.85rem;
-  }
-
-  .home-profile-links a {
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-underline-offset: 0.18em;
-  }
-
-  .home-profile-links a:hover {
-    text-decoration-color: var(--accent);
-  }
-
-  .home-about__copy > p {
-    margin: 0 0 1rem;
-    line-height: 1.7;
-  }
-
-  .home-facts {
-    margin: 1.5rem 0 0;
-    padding: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .home-facts__item {
-    display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: 1rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .home-facts__item dt {
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
-
-  .home-facts__item dd {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-
-  .home-topics-title {
-    margin: 1.75rem 0 0.65rem;
-    font-family: var(--sans);
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
-
-  .home-topics {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .home-topics li {
-    padding: 0.45rem 0;
-    border-top: 1px solid var(--line);
-    font-size: 0.95rem;
-    line-height: 1.55;
-  }
-
-  .home-topics li:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .home-latest {
-    padding-block: clamp(2.75rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
-    border-top: 1px solid var(--line);
-  }
-
-  .home-latest__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .home-latest__head .home-section-title {
-    margin: 0;
-  }
-
-  @media (max-width: 900px) {
-    .home-about__grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-
-    .home-facts__item {
-      grid-template-columns: 7rem minmax(0, 1fr);
-      gap: 0.75rem;
-    }
-  }
-
+  .tinted {background:var(--card);border-block:1px solid var(--line)}
+  .guide {align-self:start}
+  h3 {font:400 clamp(1.4rem,2.15vw,1.75rem)/1.17 var(--serif);margin:0 0 .65rem;letter-spacing:-.025em}
+  article {display:grid;grid-template-columns:auto 1fr;gap:1.15rem;scroll-margin:1.5rem}
+  article+article,.terms {border-top:1px solid var(--line);margin-top:1.55rem;padding-top:1.55rem}
+  .index {color:var(--accent);font:600 .83rem/1.5 var(--sans);padding-top:.35rem;font-variant-numeric:tabular-nums}
+  .plan {display:flex;gap:.4rem 1.2rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap;text-decoration:none;font:600 .88rem/1.5 var(--sans)}
+  .plan:hover span {text-decoration:underline}
+  .plan strong {color:var(--accent)}
+  .terms {font:.9rem/1.6 var(--sans)}
+  .terms p {margin:.3rem 0 0;color:var(--muted)}
+  .case {display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,4.5vw,4.5rem);align-items:center}
+  .case img {width:100%;height:auto;display:block;border-radius:.32rem}
+  .search {background:#203330;color:#fffefa;--muted:#e1e7e4;--accent:#efb08e}
+  #process h2 {max-width:26ch}
+  ol {padding:0;list-style:none;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem}
+  li {border-top:1px solid var(--line);padding-top:1rem}
+  li h3 {margin-top:.75rem;font-size:1.45rem}
+  li .copy {font-size:.95rem;margin:0}
+  .section-heading h2 {margin:0}
+  @media(min-width:761px) and (min-height:550px){.guide{position:sticky;top:3rem}}
+  @media(max-width:940px){ol{grid-template-columns:1fr 1fr}}
+  @media(max-width:760px){.case{grid-template-columns:1fr}.guide{margin-bottom:1.5rem}article{gap:.75rem}}
+  @media(max-width:550px){ol{grid-template-columns:1fr}li h3{display:inline;margin-left:1rem}li .copy{margin-top:.65rem}}
 </style>

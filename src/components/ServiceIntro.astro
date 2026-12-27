@@ -4,7 +4,7 @@ import { getService, senaraUrl } from '../i18n/services';
 interface Props { lang: Lang; full?: boolean }
 const {lang,full=false}=Astro.props;
 const u=getService(lang);
-const project=serviceHref(lang)+'#senara';
+const project=full?'#senara':'#case-study';
 const catalog = {
   '@context': 'https://schema.org',
   '@type': 'OfferCatalog',
@@ -16,23 +16,23 @@ const catalog = {
     priceSpecification:{'@type':'PriceSpecification', minPrice:plan.cost, priceCurrency:'IDR'},
     itemOffered:{
       '@type':'Service', name:plan.name, description:[plan.intro,...plan.features,u.basics,u.terms].join(' '),
-      provider:{'@type':'Organization', name:'Whayra Studio', url:Astro.site?.href},
+      provider:{'@type':'Organization', name:'Whayra Interactive', url:Astro.site?.href},
     },
   })),
 };
 ---
 <section class="wrap lead">
   <div>
-    <p class="eyebrow">Whayra Studio <span> / </span> Kanisius Wahyu</p>
+    <p class="eyebrow">Whayra Interactive <span> / </span> {lang==='id'?'Jasa pembuatan website':'Web design & development'}</p>
     <h1>{full?u.serviceTitle:u.title} <em>{full?u.serviceFocus:u.emphasis}.</em></h1>
     <p class="description">{full?u.serviceIntro:u.intro}</p>
     <div class="actions">
-      <a class="primary" href={full?'#packages':serviceHref(lang)+'#packages'}>{u.browse} <span aria-hidden="true">{full?'↓':'→'}</span></a>
+      <a class="primary" href="#packages">{u.browse} <span aria-hidden="true">↓</span></a>
       <a href={u.whatsapp} target="_blank" rel="noopener noreferrer">{u.contact} ↗</a>
     </div>
   </div>
   <figure>
-    <a href={full?'#senara':project} class="cover">
+    <a href={project} class="cover">
       <img src={full?'/senara/villa.jpg':'/senara/home.jpg'} width="1536" height="960" fetchpriority="high" alt={u.featured+' · SENARA · '+u.shots[full?1:0]} />
     </a>
     <figcaption>
@@ -42,11 +42,10 @@ const catalog = {
   </figure>
 </section>
 
-<section class="plans" id="packages">
+{full && <section class="plans" id="packages">
   <div class="wrap">
     <div class="heading">
       <h2>{u.packages}</h2>
-      {!full && <a href={serviceHref(lang)+'#packages'}>{u.more} →</a>}
     </div>
     <div class="benefits">
       <h3>{u.included}</h3>
@@ -76,13 +75,14 @@ const catalog = {
       <p>{u.geoLimit}</p>
     </aside>
   </div>
-</section>
+</section>}
 {full && <script type="application/ld+json" is:inline set:html={JSON.stringify(catalog).replaceAll('<','\\u003c')} />}
 <style>
-  .lead {display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(3rem,6vw,5.6rem)}
+  .lead {max-width:74rem;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(3rem,6vw,5.6rem)}
   h1,h2{margin:0;font-family:var(--serif);letter-spacing:-.047em;line-height:1.04;font-weight:400}
-  h1{font-size:clamp(2.9rem,5.55vw,3.75rem)}
+  h1{font-size:clamp(2.9rem,4.85vw,3.95rem);text-wrap:balance}
   h1 em{color:var(--accent)}
+  .eyebrow{font-size:clamp(.73rem,1.14vw,.85rem)}
   .eyebrow span{margin:0 .42rem;color:var(--muted)}
   .description{font:1rem/1.65 var(--sans);color:var(--muted);max-width:56ch}
   .description{margin-block:1.25rem 1.7rem}
@@ -142,7 +142,7 @@ const catalog = {
     article:nth-child(n){grid-column:auto}
     .plans>.wrap{padding-inline:1rem}
   }
-  @media(max-width:820px){.lead{grid-template-columns:1fr;gap:2.3rem}.lead h1{max-width:16ch;font-size:clamp(2.55rem,8.3vw,4rem)}}
+  @media(max-width:820px){.lead{grid-template-columns:1fr;gap:2.3rem}.lead h1{max-width:19ch;font-size:clamp(2.28rem,8.5vw,3.75rem)}}
   @media(max-width:600px){
     .lead{padding-block:2.5rem}
     .heading,figcaption,.actions{gap:.8rem}

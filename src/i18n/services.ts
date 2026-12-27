@@ -14,8 +14,8 @@ const prices = [
 
 function chat(lang: Lang, plan?: string) {
   const message = lang === 'id'
-    ? 'Halo Whayra Studio, saya ingin konsultasi tentang ' + (plan ? 'paket ' + plan : 'pembuatan website untuk bisnis saya') + '.'
-    : 'Hi Whayra Studio, I’d like to discuss ' + (plan ? 'the ' + plan + ' package' : 'a website for my business') + '.';
+    ? 'Halo Whayra Interactive, saya ingin konsultasi tentang ' + (plan ? 'paket ' + plan : 'pembuatan website untuk bisnis saya') + '.'
+    : 'Hi Whayra Interactive, I’d like to discuss ' + (plan ? 'the ' + plan + ' package' : 'a website for my business') + '.';
   return 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(message);
 }
 
@@ -23,10 +23,10 @@ const copy = {
   en: {
     serviceTitle: 'Find your', serviceFocus: 'package',
     serviceIntro: 'Compare five packages with first-year hosting, a standard .com domain, SSL, SEO and optimisation for AI search (GEO).',
-    title: 'Web design &', emphasis: 'development',
-    intro: 'I’m Kanisius Wahyu. Through Whayra Studio, I design and build websites that help customers explore your work, compare services and get in touch.',
+    title: 'Websites that help customers', emphasis: 'choose you',
+    intro: 'I’m Kanisius Wahyu. I design and build websites where customers can explore your work, compare services and come to you with a clear idea of what they need.',
     packages: 'Website packages', browse: 'Compare packages', more: 'All services', contact: 'Chat on WhatsApp',
-    featured: 'Top project', project: 'Architecture studio', detail: 'View project', visit: 'Visit SENARA',
+    featured: 'Concept project', project: 'Architecture studio', detail: 'View project', visit: 'Visit SENARA',
     projectIntro: 'For this architecture studio concept, visitors can walk through a villa in 3D, change its finishes and bring their choices into a consultation brief. The site is available in English, Indonesian and Arabic.',
     shots: ['Homepage','Interactive villa','Studio profile'],
     caption: 'Select a screenshot to enlarge it.', close: 'Close', preview: 'Enlarge screenshot',
@@ -43,15 +43,15 @@ const copy = {
       ['Help customers explore and compare options.', 'Guided product comparisons', 'Custom animations', 'Calculator, booking flow or interactive catalogue', 'Tailored enquiry form', 'SEO and GEO with readable product details'],
       ['Show a property, design or product in 3D.', 'Art direction and cinematic motion', 'Custom interactive 3D scene', 'Guided tour and material choices', 'Project consultation flow', 'SEO and GEO with text descriptions of the 3D experience'],
     ],
-    cta: 'Have a project in mind?', prompt: 'Tell me about your business, the goal of the website and your preferred launch date on WhatsApp.',
+    cta: 'What should customers be able to do on your site?', prompt: 'Send me your business name, a typical customer question and your preferred launch date on WhatsApp. I’ll help you decide which pages and features to start with.',
   },
   id: {
     serviceTitle: 'Pilih paket', serviceFocus: 'website',
     serviceIntro: 'Bandingkan lima paket dengan domain .com standar, hosting dan SSL tahun pertama, SEO, serta optimasi pencarian AI (GEO).',
-    title: 'Jasa pembuatan', emphasis: 'website',
-    intro: 'Saya Kanisius Wahyu. Lewat Whayra Studio, saya merancang dan membangun website agar calon pelanggan bisa melihat karya Anda, membandingkan layanan, dan menghubungi Anda.',
+    title: 'Website yang membantu pelanggan', emphasis: 'memilih Anda',
+    intro: 'Saya Kanisius Wahyu. Saya merancang website agar calon pelanggan bisa melihat hasil kerja Anda, membandingkan layanan, dan tahu apa yang perlu ditanyakan saat menghubungi Anda.',
     packages: 'Paket website', browse: 'Bandingkan paket', more: 'Semua layanan', contact: 'Chat WhatsApp',
-    featured: 'Top project', project: 'Studio arsitektur', detail: 'Lihat proyek', visit: 'Kunjungi SENARA',
+    featured: 'Proyek konsep', project: 'Studio arsitektur', detail: 'Lihat proyek', visit: 'Kunjungi SENARA',
     projectIntro: 'Dalam proyek konsep studio arsitektur ini, pengunjung bisa menjelajahi vila dalam 3D, mengganti material, dan membawa pilihannya ke ringkasan konsultasi. Situs tersedia dalam bahasa Indonesia, Inggris, dan Arab.',
     shots: ['Beranda','Vila interaktif','Profil studio'],
     caption: 'Pilih tangkapan layar untuk memperbesar.', close: 'Tutup', preview: 'Perbesar tangkapan layar',
@@ -59,8 +59,8 @@ const copy = {
     basics: 'Satu domain .com standar, hosting, dan SSL untuk tahun pertama. Tampilan website menyesuaikan layar HP dan desktop.',
     terms: 'Mulai tahun kedua, biaya perpanjangan ditagih terpisah. Harga akhir mengikuti kebutuhan konten, fitur, dan integrasi.',
     geoTitle: 'SEO dan visibilitas di pencarian AI',
-    geoBody: 'SEO membantu mesin pencari menemukan dan memahami website Anda. Dengan Generative Engine Optimization (GEO), kami menyusun informasi bisnis dan jawaban atas pertanyaan pelanggan agar lebih mudah dirujuk dalam pencarian AI.',
-    geoLimit: 'Google AI Overviews dan ChatGPT Search menentukan sendiri sumber yang ditampilkan. Kami tidak menjamin peringkat atau kemunculan di jawaban AI.',
+    geoBody: 'SEO membantu mesin pencari menemukan dan memahami website Anda. Dengan Generative Engine Optimization (GEO), saya menyusun informasi bisnis dan jawaban atas pertanyaan pelanggan agar lebih mudah dirujuk dalam pencarian AI.',
+    geoLimit: 'Google AI Overviews dan ChatGPT Search menentukan sendiri sumber yang ditampilkan. Saya tidak menjamin peringkat atau kemunculan di jawaban AI.',
     scope: [
       ['Untuk promosi satu produk atau kampanye.', 'Satu halaman promosi responsif', 'Manfaat produk dan tanya jawab', 'Tombol kontak WhatsApp', 'Optimasi gambar dan SEO halaman', 'GEO dasar dan pemeriksaan akses mesin pencari'],
       ['Untuk memperkenalkan bisnis dan karya Anda.', 'Beranda, profil, dan layanan', 'Halaman portofolio dan kontak', 'Formulir pertanyaan dan WhatsApp', 'Optimasi judul dan tautan internal', 'GEO dengan data bisnis terstruktur'],
@@ -68,7 +68,7 @@ const copy = {
       ['Untuk pelanggan yang perlu membandingkan pilihan.', 'Perbandingan produk terpandu', 'Animasi khusus', 'Pilihan kalkulator, reservasi, atau katalog interaktif', 'Formulir sesuai alur bisnis', 'SEO dan GEO untuk detail produk dalam teks'],
       ['Untuk menampilkan properti, desain, atau produk dalam 3D.', 'Arahan visual dan animasi sinematik', 'Adegan 3D interaktif khusus', 'Tur terpandu dan pilihan material', 'Alur konsultasi proyek', 'SEO dan GEO dengan deskripsi teks untuk konten 3D'],
     ],
-    cta: 'Punya rencana proyek?', prompt: 'Ceritakan nama bisnis, tujuan website, dan target peluncuran Anda lewat WhatsApp.',
+    cta: 'Apa yang ingin pelanggan Anda lakukan di website?', prompt: 'Kirim nama usaha, contoh pertanyaan yang sering masuk, dan target peluncuran lewat WhatsApp. Saya akan bantu memilih halaman dan fitur yang perlu didahulukan.',
   },
 };
 

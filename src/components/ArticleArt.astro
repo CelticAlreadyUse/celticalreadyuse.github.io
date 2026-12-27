@@ -1,0 +1,31 @@
+---
+interface Props {slug: string}
+const { slug } = Astro.props;
+---
+{slug === 'senara' ? (
+  <img src="/senara/studio.jpg" loading="lazy" width="1536" height="960" alt="" />
+) : (
+  <svg viewBox="0 0 300 190" fill="none" class={slug} aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      {slug==='seo-geo' ? <>
+        <path d="M30 45h182m-182 25h118m-118 25h82m-82 25h85m-85 25h110" opacity=".55"/>
+        <circle cx="183" cy="90" r="49"/><path d="m218 125 43 43" stroke-width="9"/>
+        <path d="M148 90h70M183 55v70m-23-58 46 46m0-46-46 46" stroke-width="3"/>
+      </> : slug==='website-budget' ? <>
+        {[0,1,2,3,4].map(i=><path d={`M${43+i*44} 155v-${29+i*22}h31V155Z`} fill="currentColor" fill-opacity={.08+i*.17}/>)}
+        <path d="M24 155h252"/>
+      </> : <>
+        <rect x="47" y="28" width="170" height="128" rx="4"/><path d="M47 50h170M65 75h100M65 88h82M65 101h60"/>
+        <rect x="65" y="120" width="52" height="15" fill="currentColor"/>
+        <path d="M180 86l77 39-33 5 18 31-14 8-18-31-20 23Z" fill="var(--paper)" stroke-width="3"/>
+        <path d="m163 57 7 12m-24-5 10 11m39-15-6 12"/>
+      </>}
+    </g>
+  </svg>
+)}
+<style>
+  svg {--paper:#e6e2d4;background:var(--paper);color:#234840}
+  .seo-geo {--paper:#203e39;color:#f7d6ac}
+  .website-budget {--paper:#efdbce;color:#923c23}
+  svg,img {display:block;width:100%;height:100%;object-fit:cover}
+</style>
