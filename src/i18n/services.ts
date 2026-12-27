@@ -1,3 +1,4 @@
+import { money, usdRate } from '../lib/pricing';
 import type { Lang } from './index';
 
 export const facebook = 'https://www.facebook.com/people/Whayra-Interactive/61597829203096/';
@@ -31,7 +32,7 @@ const copy = {
     shots: ['Homepage','Interactive villa','Studio profile'],
     caption: 'Select a screenshot to enlarge it.', close: 'Close', preview: 'Enlarge screenshot',
     from: 'From', chat: 'Ask on WhatsApp', included: 'Included in every package',
-    basics: 'One standard .com domain, hosting and SSL for the first year. Every site adapts to mobile and desktop screens.',
+    basics: 'One language plus a standard .com domain, hosting and SSL for the first year. Every site adapts to mobile and desktop screens.',
     terms: 'Renewals are billed separately from year two. The final quote depends on content, features and integrations.',
     geoTitle: 'SEO and visibility in AI search',
     geoBody: 'Search engine optimisation (SEO) helps search engines find and understand your website. Generative engine optimisation (GEO) makes your business information and answers easier for AI search tools to reference.',
@@ -56,7 +57,7 @@ const copy = {
     shots: ['Beranda','Vila interaktif','Profil studio'],
     caption: 'Pilih tangkapan layar untuk memperbesar.', close: 'Tutup', preview: 'Perbesar tangkapan layar',
     from: 'Mulai', chat: 'Tanya via WhatsApp', included: 'Termasuk di semua paket',
-    basics: 'Satu domain .com standar, hosting, dan SSL untuk tahun pertama. Tampilan website menyesuaikan layar HP dan desktop.',
+    basics: 'Satu bahasa serta domain .com standar, hosting, dan SSL untuk tahun pertama. Tampilan website menyesuaikan layar HP dan desktop.',
     terms: 'Mulai tahun kedua, biaya perpanjangan ditagih terpisah. Harga akhir mengikuti kebutuhan konten, fitur, dan integrasi.',
     geoTitle: 'SEO dan visibilitas di pencarian AI',
     geoBody: 'SEO membantu mesin pencari menemukan dan memahami website Anda. Dengan Generative Engine Optimization (GEO), saya menyusun informasi bisnis dan jawaban atas pertanyaan pelanggan agar lebih mudah dirujuk dalam pencarian AI.',
@@ -80,7 +81,9 @@ export function getService(lang: Lang) {
     plans: prices.map(([name, cost], index) => ({
       name, cost, whatsapp: chat(lang, name),
       price: lang === 'id' ? 'Rp' + (cost / 1e6).toLocaleString('id-ID') + ' juta'
-        : 'IDR ' + (cost / 1e6) + ' million',
+        : money(lang, cost),
+      amount: lang === 'id' ? cost : cost / usdRate,
+      currency: lang === 'id' ? 'IDR' : 'USD',
       intro: ui.scope[index][0], features: ui.scope[index].slice(1),
     })),
   };

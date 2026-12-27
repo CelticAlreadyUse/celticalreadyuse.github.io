@@ -1,9 +1,12 @@
 ---
-import { serviceHref, type Lang } from '../i18n';
+import { pricingCopy } from '../i18n/estimate';
+import { extras, money } from '../lib/pricing';
+import { homeHref, serviceHref, type Lang } from '../i18n';
 import { getService, senaraUrl } from '../i18n/services';
 interface Props { lang: Lang; full?: boolean }
 const {lang,full=false}=Astro.props;
 const u=getService(lang);
+const t=pricingCopy[lang];
 const project=full?'#senara':'#case-study';
 const catalog = {
   '@context': 'https://schema.org',
@@ -13,7 +16,7 @@ const catalog = {
   itemListElement: u.plans.map((plan,i) => ({
     '@type':'Offer',
     url:new URL(serviceHref(lang)+'#package-'+(i+1), Astro.site).href,
-    priceSpecification:{'@type':'PriceSpecification', minPrice:plan.cost, priceCurrency:'IDR'},
+    priceSpecification:{'@type':'PriceSpecification', minPrice:plan.amount, priceCurrency:plan.currency},
     itemOffered:{
       '@type':'Service', name:plan.name, description:[plan.intro,...plan.features,u.basics,u.terms].join(' '),
       provider:{'@type':'Organization', name:'Whayra Interactive', url:Astro.site?.href},
@@ -28,6 +31,7 @@ const catalog = {
     <p class="description">{full?u.serviceIntro:u.intro}</p>
     <div class="actions">
       <a class="primary" href="#packages">{u.browse} <span aria-hidden="true">↓</span></a>
+      <a href={full ? '#extras' : '#calculator'}>{full ? t.extra : t.estimate} ↓</a>
       <a href={u.whatsapp} target="_blank" rel="noopener noreferrer">{u.contact} ↗</a>
     </div>
   </div>
@@ -51,6 +55,7 @@ const catalog = {
       <h3>{u.included}</h3>
       <p>{u.basics}</p>
       <p>{u.terms}</p>
+      <p>{t.rate}</p>
     </div>
     <div class="offers">
       {u.plans.map((plan,i)=>(
@@ -64,11 +69,28 @@ const catalog = {
           <div class="buttons">
             <a class="chat" href={plan.whatsapp} target="_blank" rel="noopener noreferrer"
               aria-label={u.chat+' · '+plan.name}>{u.chat} <span aria-hidden="true">↗</span></a>
+            <a href={homeHref(lang)+'?plan='+(i+1)+'#calculator'}>{t.more} →</a>
             {i===4 && <a href={project}>{u.detail} · SENARA ↓</a>}
           </div>
         </article>
       ))}
     </div>
+    <section id="extras">
+      <h2>{t.extra}</h2>
+      <dl>
+        {extras.map(extra => (
+          <div>
+            <dt>{extra[lang][0]}<small>{extra[lang][1]}</small></dt>
+            <dd>{u.from} {money(lang,extra.unit)}
+              {extra.multiple && <small>{extra.key==='language' ? t.perLang : t.perPage}</small>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p>{t.note}</p>
+      <p>{lang==='id'?'CMS sudah termasuk di Professional Custom Website. Premium Interactive Website sudah mencakup satu pilihan antara reservasi, kalkulator, atau katalog interaktif.':'Professional Custom Website includes a CMS. Premium Interactive Website includes a choice of booking, a calculator or an interactive catalogue.'}</p>
+      <a class="text-link" href={homeHref(lang)+'#calculator'}>{t.label} →</a>
+    </section>
     <aside class="geo">
       <h3>{u.geoTitle}</h3>
       <p>{u.geoBody}</p>
@@ -126,6 +148,15 @@ const catalog = {
   article:last-child .chat{background:#fffefa;color:#203330}
   .chat:hover{background:var(--accent)}
   article:last-child .chat:hover{background:#efb08e}
+  #extras {padding-block:clamp(2.75rem,6vw,4.5rem) 2rem;border-bottom:1px solid var(--line);font:500 1rem/1.6 var(--sans)}
+  dl {display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,4vw,4rem);margin-top:1.65rem}
+  dl div {display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:1.15rem 0}
+  dd {margin:0;text-align:right;white-space:nowrap;color:var(--accent);font-weight:650}
+  small,#extras p {display:block;color:var(--muted);font:400 .9rem/1.6 var(--sans);max-width:70ch}
+  #extras p {margin:.5rem 0}
+  #extras a {display:inline-block;margin-top:1rem}
+  @media(max-width:960px){dl{grid-template-columns:1fr}}
+  @media(max-width:540px){dl div{display:grid;gap:.5rem}dd{text-align:left}dd small{display:inline;margin-left:.4rem}}
   .geo{margin-top:2.5rem;max-width:77ch}
   .geo h3{margin-bottom:.9rem}
   .geo p:last-child{margin-top:.8rem}

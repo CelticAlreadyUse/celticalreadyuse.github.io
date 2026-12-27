@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Estimate from './Estimate.astro';
+import { pricingCopy } from '../i18n/estimate';
 import ServiceIntro from './ServiceIntro.astro';
 import Consultation from './Consultation.astro';
 import PostCard from './PostCard.astro';
@@ -12,6 +14,7 @@ const { lang } = Astro.props;
 const ui = getUI(lang);
 const u = getService(lang);
 const t = studio[lang];
+const pricing = pricingCopy[lang];
 const latest = (await getPosts(lang)).slice(0,3);
 const service = serviceHref(lang);
 const caseLink = articleHref(lang,'senara');
@@ -34,6 +37,14 @@ const caseLink = articleHref(lang,'senara');
             <div>
               <h3>{t.situations[i][0]}</h3>
               <p class="copy">{t.situations[i][1]}</p>
+              {i===1 && (
+                <a class="sample" href={senaraUrl+lang+'/studio/'} target="_blank" rel="noopener noreferrer">
+                  <img src="/senara/studio.jpg" width="1536" height="960" loading="lazy" alt="" />
+                  <span>{pricing.example} ↗</span>
+                </a>
+              )}
+              {i===3 && <a class="sample" href="#calculator">{pricing.demo} ↓</a>}
+              {i===4 && <a class="sample" href={senaraUrl+lang+'/#model'} target="_blank" rel="noopener noreferrer">{pricing.tour} ↗</a>}
               <a class="plan" href={service+'#package-'+(i+1)}>
                 <span lang="en">{plan.name}</span>
                 <strong>{u.from} {plan.price} <span aria-hidden="true">→</span></strong>
@@ -46,7 +57,8 @@ const caseLink = articleHref(lang,'senara');
     </div>
   </section>
 
-  <section id="case-study">
+  <Estimate lang={lang} />
+  <section id="case-study" class="tinted">
     <div class="wrap studio case">
       <a href={caseLink}><img src="/senara/villa.jpg" alt={'SENARA · '+u.shots[1]} width="1536" height="960" loading="lazy" /></a>
       <div>
@@ -105,6 +117,8 @@ const caseLink = articleHref(lang,'senara');
   article {display:grid;grid-template-columns:auto 1fr;gap:1.15rem;scroll-margin:1.5rem}
   article+article,.terms {border-top:1px solid var(--line);margin-top:1.55rem;padding-top:1.55rem}
   .index {color:var(--accent);font:600 .83rem/1.5 var(--sans);padding-top:.35rem;font-variant-numeric:tabular-nums}
+  .sample {display:flex;align-items:center;gap:1rem;font:600 .88rem/1.5 var(--sans);margin:0 0 1.25rem}
+  .sample img {display:block;width:min(42%,11rem);height:auto;border-radius:.32rem}
   .plan {display:flex;gap:.4rem 1.2rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap;text-decoration:none;font:600 .88rem/1.5 var(--sans)}
   .plan:hover span {text-decoration:underline}
   .plan strong {color:var(--accent)}

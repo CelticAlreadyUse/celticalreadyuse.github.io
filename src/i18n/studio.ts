@@ -4,7 +4,7 @@ export const studio = {
     guidance: 'Dari promo hingga pilihan material, berikut contoh cara website menjawabnya sebelum pelanggan membuka WhatsApp.',
     situations: [
       ['“Promo ini berlaku untuk siapa?”', 'Satu halaman khusus dari iklan Anda berisi syarat promo, contoh hasil, harga, dan tombol WhatsApp.'],
-      ['“Pernah mengerjakan proyek seperti ini?”', 'Tampilkan layanan berdampingan dengan contoh pekerjaan agar calon klien bisa menilai kecocokannya.'],
+      ['“Bagaimana cara Anda bekerja?”', 'Di website bisnis, saya menyusun profil, tahapan kerja, dan kontak dalam satu alur. Lihat contohnya di halaman studio SENARA, proyek konsep arsitektur saya.'],
       ['“Ada katalog yang lebih baru?”', 'Tim Anda bisa memperbarui foto, harga, dan portofolio sendiri lewat halaman pengelola konten.'],
       ['“Kalau ukurannya beda, berapa harganya?”', 'Biarkan pengunjung membandingkan pilihan atau mencoba kalkulator sebelum meminta penawaran.'],
       ['“Bagaimana kalau materialnya diganti?”', 'Pengunjung bisa menjelajahi model 3D dan membawa pilihan material ke sesi konsultasi.'],
@@ -27,6 +27,7 @@ export const studio = {
     approach: 'Saya biasanya mulai dengan meminta satu contoh percakapan dengan calon pelanggan. Dari situ kita bisa melihat informasi mana yang perlu muncul lebih awal, mulai dari kisaran harga hingga contoh pekerjaan yang relevan.',
     insights: 'Panduan dan catatan proyek',
     faq: 'Sebelum memulai proyek', questions: [
+      ['Berapa biaya website dengan dua bahasa?', 'Setiap paket mencakup satu bahasa. Pilih satu bahasa tambahan di kalkulator untuk melihat estimasi versi bilingual. Anda menyediakan teks terjemahan. Jasa penerjemahan dan penyesuaian tata letak kanan ke kiri dihitung terpisah.'],
       ['Bagaimana kalau saya belum tahu paket yang cocok?', 'Cukup ceritakan apa yang Anda jual dan apa yang perlu dilakukan pengunjung. Kalau Anda hanya mengiklankan satu penawaran, satu landing page bisa cukup.'],
       ['Apa yang perlu saya siapkan?', 'Siapkan nama usaha, daftar layanan, kontak, dan foto yang boleh dipublikasikan. Beri tahu saya bila teks atau foto belum tersedia supaya kita bisa menyepakati siapa yang menyiapkannya.'],
       ['Berapa lama pengerjaannya?', 'Jumlah halaman, kesiapan materi, dan fitur seperti reservasi atau tur 3D memengaruhi jadwal. Sebutkan tanggal penting Anda saat konsultasi agar kita bisa menentukan prioritas.'],
@@ -39,7 +40,7 @@ export const studio = {
     guidance: 'Start with a question you often get in your inbox. Here’s how each website can answer it.',
     situations: [
       ['“Do I qualify for this offer?”', 'Send ad traffic to one page with the terms, a sample of your work, pricing and a WhatsApp link.'],
-      ['“Have you done a project like mine?”', 'Show relevant work alongside your services so potential clients can judge the fit.'],
+      ['“How do you work?”', 'I connect your profile, working process and contact details on a business site. See the studio page of SENARA, my architecture concept, for an example.'],
       ['“Is there a newer catalogue?”', 'Give your team a content editor to update photos, prices and projects as they change.'],
       ['“What would a different size cost?”', 'Let people compare options or calculate an estimate before asking for a quote.'],
       ['“Could I see that in another finish?”', 'Let visitors explore a 3D model and take their material choices into a consultation.'],
@@ -62,6 +63,7 @@ export const studio = {
     approach: 'I usually start with a conversation you’ve had with a prospective customer. It tells us what belongs near the top of the page, whether that’s a price range or a relevant example of your work.',
     insights: 'Guides and project notes',
     faq: 'Before we start', questions: [
+      ['How much does a bilingual website cost?', 'Each package includes one language. Select one extra language in the calculator to price a bilingual site. You supply the translations. Translation services and right-to-left layout changes are quoted separately.'],
       ['What if I don’t know which package to choose?', 'Tell me what you sell and what visitors need to do. For a single offer promoted through ads, one landing page may be enough.'],
       ['What should I prepare?', 'Gather your business name, services, contact details and photos cleared for publication. If copy or photos are missing, we can agree who will prepare them.'],
       ['How long will it take?', 'The schedule depends on the number of pages, available content and features such as booking or 3D tours. Mention any important dates so we can prioritise.'],

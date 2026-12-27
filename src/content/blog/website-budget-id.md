@@ -37,3 +37,5 @@ Kalau pelanggan hanya membandingkan dua warna, dua foto dengan pencahayaan yang 
 Minta kedua penyedia menjelaskan siapa yang menyediakan foto atau model 3D, bagian mana yang bisa diperbarui sendiri, serta berapa biaya tahun kedua. Di Whayra, harga awal mencakup satu domain .com standar, hosting, dan SSL tahun pertama. Perpanjangan dihitung terpisah.
 
 Bawa satu contoh pertanyaan pelanggan saat konsultasi. Minta penyedia menunjukkan langkah yang harus ditempuh pengunjung sampai pertanyaan itu terjawab.
+
+[Coba kalkulator biaya website](/id/#calculator) untuk memperhitungkan bahasa tambahan, halaman baru, dan fitur pilihan Anda.

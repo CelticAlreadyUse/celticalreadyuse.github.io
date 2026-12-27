@@ -1,0 +1,31 @@
+import { usdRate } from '../lib/pricing';
+export const pricingCopy = {
+  id: {
+    label: 'Kalkulator biaya', title: 'Berapa biaya website Anda?', estimate: 'Hitung biaya',
+    intro: 'Pilih paket awal, lalu tambahkan fitur sesuai kebutuhan. Setiap paket dimulai dengan satu bahasa.',
+    base: 'Paket awal', extra: 'Fitur tambahan', chosen: 'Rincian estimasi', total: 'Estimasi tahun pertama',
+    compare: 'Lihat isi tiap paket', reset: 'Atur ulang', included: 'Termasuk',
+    perLang: 'per bahasa', perPage: 'per halaman', submit: 'Bahas di WhatsApp',
+    greeting: 'Halo Whayra Interactive, saya ingin membahas estimasi website berikut.',
+    terms: 'Harga mulai. Penawaran final setelah konsultasi. Perpanjangan domain, hosting, dan SSL mulai tahun kedua dihitung terpisah.',
+    note: 'Terjemahan, penyesuaian teks kanan ke kiri, dan biaya layanan pihak ketiga dihitung terpisah.',
+    premium: 'Paket ini mencakup satu pilihan. Pilih reservasi atau kalkulator sebagai fitur bawaan, atau gunakan katalog interaktif. Jika memilih keduanya, hanya kalkulator yang dikenakan biaya tambahan.',
+    example: 'Lihat profil studio SENARA', tour: 'Coba tur 3D SENARA', demo: 'Coba kalkulator di bawah',
+    rate: 'Harga dalam rupiah. Versi Inggris menggunakan patokan tetap US$1 = Rp' + usdRate.toLocaleString('id-ID') + '.',
+    more: 'Hitung dengan paket ini', minus: 'Kurangi', plus: 'Tambah',
+  },
+  en: {
+    label: 'Website cost calculator', title: 'How much will your site cost?', estimate: 'Estimate cost',
+    intro: 'Choose a starting package, then add the features you need. Each package starts with one language.',
+    base: 'Starting package', extra: 'Optional features', chosen: 'Your estimate', total: 'Estimated first year',
+    compare: 'Compare package features', reset: 'Reset', included: 'Included',
+    perLang: 'per language', perPage: 'per page', submit: 'Discuss on WhatsApp',
+    greeting: 'Hi Whayra Interactive, I’d like to discuss this website estimate.',
+    terms: 'Starting prices. Final quote after consultation. Domain, hosting and SSL renewals are separate from year two.',
+    note: 'Translation, right-to-left layouts and third-party service fees are quoted separately.',
+    premium: 'This package includes one choice of booking, a calculator or an interactive catalogue. Select both booking and a calculator and only the calculator costs extra.',
+    example: 'See the SENARA studio profile', tour: 'Explore SENARA in 3D', demo: 'Try the calculator below',
+    rate: 'USD estimates use a fixed rate of US$1 = IDR ' + usdRate.toLocaleString('en-US') + '. Totals are converted before rounding.',
+    more: 'Estimate with this package', minus: 'Remove', plus: 'Add',
+  },
+};

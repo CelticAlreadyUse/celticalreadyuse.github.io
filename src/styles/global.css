@@ -936,3 +936,4 @@ img {
 .studio .links {display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem}
 @media(max-width:760px){.split{grid-template-columns:1fr;gap:1rem}}
 @media(max-width:420px){.studio{padding-inline:1.15rem}}
+.locale-info {max-width:74rem;margin-top:1.3rem;color:var(--muted);font:400 .78rem/1.6 var(--sans)}

@@ -1,0 +1,244 @@
+---
+import { serviceHref, type Lang } from '../i18n';
+import { getService } from '../i18n/services';
+import { pricingCopy } from '../i18n/estimate';
+import { extras, money } from '../lib/pricing';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = getService(lang);
+const t = pricingCopy[lang];
+---
+<section class="wrap studio" id="calculator">
+  <p class="eyebrow">{t.label}</p>
+  <h2>{t.title}</h2>
+  <p class="copy">{t.intro}</p>
+  <form id="quote" autocomplete="off">
+    <div class="options">
+      <fieldset>
+        <legend><span>01</span>{t.base}</legend>
+        {u.plans.map((plan,i) => (
+          <label class="row package">
+            <input type="radio" name="plan" value={i+1} data-price={plan.cost} data-title={plan.name} checked={i===0} />
+            <span lang="en">{plan.name}</span>
+            <b>{money(lang,plan.cost)}</b>
+          </label>
+        ))}
+      </fieldset>
+      <a class="text-link" href={serviceHref(lang)+'#packages'}>{t.compare} →</a>
+      <fieldset>
+        <legend><span>02</span>{t.extra}</legend>
+        <p data-premium hidden>{t.premium}</p>
+        {extras.map(extra => {
+          const [name,summary] = extra[lang];
+          const unit = extra.key==='language' ? t.perLang : t.perPage;
+          return (
+            <div class="row feature" data-extra={extra.key}>
+              {!extra.multiple && <input type="checkbox" id={'extra-'+extra.key} name={extra.key} />}
+              <label for={'extra-'+extra.key}>
+                {name}
+                <small>{summary}</small>
+              </label>
+              <div class="amount">
+                <b data-unit>{money(lang,extra.unit)}</b>
+                {extra.multiple && <small>{unit}</small>}
+              </div>
+              {extra.multiple && <div class="stepper">
+                <button type="button" data-step="-1" aria-label={t.minus+' · '+name}>−</button>
+                <input type="number" inputmode="numeric" id={'extra-'+extra.key} name={extra.key} min="0" max="99" value="0" />
+                <button type="button" data-step="1" aria-label={t.plus+' · '+name}>+</button>
+              </div>}
+            </div>
+          );
+        })}
+      </fieldset>
+      <p class="note">{t.note}</p>
+      <a class="mobile-total" href="#estimate">
+        <span>{t.chosen} ↓</span> <strong data-compact></strong>
+      </a>
+    </div>
+    <aside id="estimate" class="receipt" aria-label={t.chosen}>
+      <div class="bar"><h3>{t.chosen}</h3><button type="reset">{t.reset}</button></div>
+      <dl data-lines></dl>
+      <div class="total">
+        <span>{t.total}</span>
+        <output aria-live="polite" aria-atomic="true">{money(lang,u.plans[0].cost)}</output>
+      </div>
+      <p>{t.terms}</p>
+      <a data-chat href={u.whatsapp} target="_blank" rel="noopener noreferrer">{t.submit}<span aria-hidden="true">↗</span></a>
+      <p class="rate">{t.rate}</p>
+    </aside>
+  </form>
+  <noscript><style>#quote{display:none}</style><a href={serviceHref(lang)+'#extras'}>{t.extra} →</a></noscript>
+</section>
+
+<script>
+  import { extras, money, estimate, type Selection } from '../lib/pricing';
+  import { pricingCopy } from '../i18n/estimate';
+  const form = document.querySelector<HTMLFormElement>('#quote')!;
+  const lang = document.documentElement.lang === 'id' ? 'id' : 'en';
+  const t = pricingCopy[lang];
+  const chat = form.querySelector<HTMLAnchorElement>('[data-chat]')!;
+  const chatURL = new URL(chat.href);
+  const inputs = extras.map(extra => {
+    const row = form.querySelector<HTMLElement>('[data-extra="'+extra.key+'"]')!;
+    const input = row.querySelector<HTMLInputElement>('input')!;
+    return {extra,row,input};
+  });
+  const getCount = (input: HTMLInputElement) =>
+    Math.min(Number(input.max), Math.max(0,Math.floor(input.valueAsNumber || 0)));
+
+  function render() {
+    const plan = form.querySelector<HTMLInputElement>('[name="plan"]:checked')!;
+    const id = Number(plan.value);
+    const base = Number(plan.dataset.price);
+    const selected = {} as Selection;
+    for (const {extra,input} of inputs) {
+      selected[extra.key] = extra.multiple ? getCount(input)
+        : Number(extra.key==='cms' ? input.dataset.wanted === 'true' : input.checked);
+    }
+    const { lines, total } = estimate(id,base,selected);
+    form.querySelector<HTMLElement>('[data-premium]')!.hidden = id !== 4;
+    for (const {extra,input,row} of inputs) {
+      const included = lines.some(line => line.extra.key===extra.key && line.free);
+      row.querySelector('[data-unit]')!.textContent = included ? t.included : money(lang,extra.unit);
+      if (extra.key==='cms') {
+        input.disabled = included;
+        input.checked = included || input.dataset.wanted === 'true';
+      }
+      if (extra.multiple) {
+        row.classList.toggle('active',selected[extra.key]>0);
+        row.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+          button.disabled = button.dataset.step === '-1' ? !selected[extra.key] : selected[extra.key]>=Number(input.max);
+        });
+      }
+    }
+    const breakdown = [[plan.dataset.title!, money(lang,base)]];
+    for (const {extra,count,free,cost} of lines) {
+      breakdown.push([extra[lang][0] + (extra.multiple ? ' × '+count : ''),free ? t.included : money(lang,cost)]);
+    }
+    const list = form.querySelector('dl')!;
+    list.replaceChildren();
+    for (const [name,value] of breakdown) {
+      const term = document.createElement('dt');
+      const amount = document.createElement('dd');
+      term.textContent = name;
+      amount.textContent = value;
+      list.append(term,amount);
+    }
+    const formatted = money(lang,total);
+    form.querySelector('output')!.value = formatted;
+    form.querySelector('[data-compact]')!.textContent = formatted;
+    // Keep the quote in the language link so switching currencies preserves the selection.
+    const switcher = document.querySelector<HTMLAnchorElement>('.lang-switch')!;
+    const destination = new URL(switcher.href);
+    destination.search = location.search;
+    destination.searchParams.set('lang',switcher.hreflang);
+    destination.searchParams.set('plan',plan.value);
+    for (const [key,quantity] of Object.entries(selected)) {
+      if (quantity) destination.searchParams.set(key,String(quantity));
+      else destination.searchParams.delete(key);
+    }
+    destination.hash = location.hash;
+    switcher.href = destination.href;
+    chatURL.searchParams.set('text',[t.greeting,'',...breakdown.map(row=>row.join(' · ')),'',t.total+' · '+money(lang,total)].join('\n'));
+    chat.href = chatURL.href;
+  }
+  for (const {extra,row,input} of inputs) {
+    if (extra.multiple) {
+      input.addEventListener('change',()=>{ input.value = String(getCount(input)); render(); });
+      row.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+        button.addEventListener('click',()=>{
+          input.value = String(getCount(input) + Number(button.dataset.step));
+          render();
+        });
+      });
+    }
+    if (extra.key==='cms') input.addEventListener('input',()=>{ input.dataset.wanted = String(input.checked); });
+  }
+  form.addEventListener('input',render);
+  form.addEventListener('submit',event=>event.preventDefault());
+  form.addEventListener('reset',()=>{
+    for (const {input} of inputs) delete input.dataset.wanted;
+    queueMicrotask(render);
+  });
+  const params = new URL(location.href).searchParams;
+  const initial = params.get('plan');
+  for (const {extra,input} of inputs) {
+    const quantity = params.get(extra.key);
+    if (!quantity || !/^[0-9]{1,2}$/.test(quantity)) continue;
+    if (extra.multiple) input.value = String(Number(quantity));
+    else {
+      input.checked = quantity === '1';
+      input.dataset.wanted = String(input.checked);
+    }
+  }
+  for (const radio of form.querySelectorAll<HTMLInputElement>('[name="plan"]')) {
+    if (radio.value===initial) radio.checked = true;
+  }
+  render();
+  window.addEventListener('pageshow',render);
+  window.addEventListener('hashchange',render);
+</script>
+<style>
+  #calculator {scroll-margin:1rem}
+  #quote {margin-top:2rem;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);font:500 .98rem/1.45 var(--sans)}
+  fieldset {min-width:0;margin:0;padding:0;border:0}
+  fieldset+ a {display:inline-block;margin-top:1rem}
+  fieldset+ a+fieldset {margin-top:2rem}
+  legend,h3 {font:400 clamp(1.5rem,2.4vw,1.85rem)/1.2 var(--serif);letter-spacing:-.03em;padding:0;margin:0 0 1rem}
+  legend span {font:600 .84rem var(--sans);color:var(--accent);margin-right:1rem}
+  label,input,button {cursor:pointer}
+  .row,.bar,.stepper,.receipt a {display:flex;align-items:center;gap:.85rem}
+  .row {border-bottom:1px solid var(--line);padding:1rem .75rem}
+  legend+.row, [data-premium]+.row {border-top:1px solid var(--line)}
+  .row:hover,.active,.row:has(:checked) {background:var(--card)}
+  .active,.row:has(:checked) {box-shadow:inset 3px 0 var(--accent)}
+  input {margin:0;accent-color:var(--accent);width:1.16rem;height:1.16rem;flex:none}
+  .package span,.feature label {flex:1}
+  .feature {display:grid;grid-template-columns:auto 1fr auto}
+  .feature:has(.stepper) {grid-template-columns:1fr auto;row-gap:.6rem}
+  .amount {text-align:right}
+  .stepper {justify-self:start;gap:0;border:1px solid var(--line);border-radius:.32rem;color:var(--ink);background:var(--bg);overflow:hidden}
+  button {font:inherit;background:none;color:inherit;border:none;padding:0}
+  .stepper button,.stepper input {width:2.65rem;height:2.55rem;text-align:center}
+  .stepper button {font-size:1.25rem}
+  .stepper button:disabled {opacity:.4;cursor:default}
+  .stepper input {border:none;border-inline:1px solid var(--line);color:inherit;background:none;font:inherit;appearance:textfield;cursor:text}
+  .stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button {appearance:none}
+  .stepper :focus-visible {outline-offset:-3px}
+  b,dd {white-space:nowrap;font:650 .9rem/1.55 var(--sans);font-variant-numeric:tabular-nums}
+  b {color:var(--accent)}
+  small,.note,[data-premium] {display:block;color:var(--muted);font:400 .86rem/1.55 var(--sans);margin-top:.25rem}
+  [hidden]{display:none}
+  .receipt {align-self:start;position:sticky;top:1.5rem;border-radius:.6rem;background:#203330;color:#fffefa;padding:clamp(1.35rem,3vw,2.2rem);--accent:#ffc296}
+  .bar {justify-content:space-between}
+  h3 {margin:0}
+  .bar button {text-decoration:underline;text-underline-offset:.23em;font-size:.8rem;padding-block:.6rem}
+  dl {display:grid;grid-template-columns:1fr auto;gap:.85rem;padding-block:1.4rem;margin:1.3rem 0;border-block:1px solid #546762;font-size:.9rem}
+  dd {text-align:right;margin:0}
+  output {display:block;color:#ffbd97;font:400 clamp(2.1rem,3.3vw,3.15rem)/1.25 var(--serif);letter-spacing:-.035em}
+  .receipt p {color:#d5e0d8;font:400 .86rem/1.55 var(--sans)}
+  .receipt a {margin-top:1.3rem;justify-content:space-between;background:#fffefa;color:#203330;border-radius:.32rem;padding:.87rem 1rem;text-decoration:none;font-size:.9rem;font-weight:650}
+  .receipt a:hover {background:var(--accent)}
+  .receipt .rate {margin-bottom:0;font-size:.8rem}
+  .mobile-total {display:none}
+  @media(max-width:850px){
+    #quote{grid-template-columns:1fr}
+    .receipt{position:static;scroll-margin-top:1rem}
+    .mobile-total {display:flex;position:sticky;bottom:.5rem;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.9rem;background:#203330;color:#fffefa;border-radius:.35rem;font-size:.85rem;text-decoration:none;box-shadow:0 2px 8px var(--shadow)}
+    .mobile-total strong{font-variant-numeric:tabular-nums;color:#ffbd97}
+    .row {scroll-margin-bottom:5rem}
+  }
+  @media(max-width:550px){
+    .row {gap:.6rem;padding:.9rem .6rem}
+    .feature,.feature:has(.stepper) {grid-template-columns:auto 1fr}
+    .feature:has(.stepper) label {grid-column:1/-1}
+    .amount {grid-column:2;text-align:left}
+    .feature:has(.stepper) .amount {grid-row:2;justify-self:end;text-align:right}
+    .stepper {grid-column:1;grid-row:2}
+    .package {display:grid;grid-template-columns:auto 1fr;row-gap:.15rem}
+    .package b {grid-column:2}
+    dl {font-size:.84rem;gap:.7rem .5rem}
+    dd {font-size:.8rem}
+  }
+</style>

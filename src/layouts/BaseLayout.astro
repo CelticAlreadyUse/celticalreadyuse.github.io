@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { facebook } from '../i18n/services';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import logo from '../assets/brand/whayra-logo.png';
 import { getUI, homeHref, serviceHref, articlesHref, otherLang, type Lang } from '../i18n';
 
@@ -16,6 +16,9 @@ interface Props {
 }
 
 const { lang, title, description, enHref, idHref, switchHref } = Astro.props;
+const icons = await Promise.all([32, 48, 180].map(async size => ({
+  size, src: (await getImage({ src: logo, width: size, height: size, format: 'png' })).src,
+})));
 const ui = getUI(lang);
 const altLang = otherLang(lang);
 const site = Astro.site ?? 'https://celticalreadyuse.github.io';
@@ -34,6 +37,67 @@ const absolute = (href: string) => new URL(href, site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    {icons.map(({size,src}) => (
+      <link rel={size === 180 ? 'apple-touch-icon' : 'icon'} type="image/png" sizes={size+'x'+size} href={src} />
+    ))}
+    <script is:inline define:vars={{ idHref, enHref }}>
+      (() => {
+        const key = 'whayra.lang';
+        const here = new URL(location.href);
+        const requested = here.searchParams.get('lang');
+        const explicit = requested === 'id' || requested === 'en';
+        const read = (persistent) => {
+          try { return (persistent ? localStorage : sessionStorage).getItem(key); }
+          catch { return null; }
+        };
+        const save = (lang, persistent) => {
+          try { (persistent ? localStorage : sessionStorage).setItem(key, lang); }
+          catch { /* Storage can be disabled. */ }
+        };
+        const route = lang => {
+          const path = lang === 'id' ? idHref : enHref;
+          if (path && path !== here.pathname) location.replace(path + here.search + here.hash);
+        };
+        if (explicit) {
+          save(requested, true);
+          save(requested, false);
+          if ((requested === 'id' ? idHref : enHref) === here.pathname) {
+            here.searchParams.delete('lang');
+            history.replaceState(history.state, '', here);
+          } else route(requested);
+          return;
+        }
+        // /id/ is an explicit Indonesian link. Detect the region on unprefixed entry URLs only.
+        if (here.pathname === idHref || !idHref || !enHref) return;
+        const choice = read(true) || read(false);
+        if (choice) return route(choice);
+
+        const fallback = () => {
+          const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (/^Asia\/(Jakarta|Jayapura|Makassar|Pontianak|Ujung_Pandang)$/.test(zone)) return 'id';
+          return !zone && /^id(-|$)/i.test(navigator.language) ? 'id' : 'en';
+        };
+        const stop = new AbortController();
+        const timer = setTimeout(() => stop.abort(), 1400);
+        let navigating = false;
+        for (const event of ['pointerdown','keydown','pagehide']) {
+          window.addEventListener(event, () => { navigating = true; stop.abort(); }, {once:true});
+        }
+        fetch('https://api.country.is/', {
+          credentials: 'omit', referrerPolicy: 'no-referrer', signal: stop.signal,
+        }).then(async response => {
+          if (!response.ok) throw Error();
+          const {country} = await response.json();
+          if (!/^[A-Z]{2}$/.test(country)) throw Error();
+          return country === 'ID' ? 'id' : 'en';
+        }).catch(fallback).then(lang => {
+          clearTimeout(timer);
+          if (navigating || read(true)) return;
+          save(lang, false);
+          route(lang);
+        });
+      })();
+    </script>
     {description && <meta name="description" content={description} />}
     <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonical} />
@@ -149,8 +213,21 @@ const absolute = (href: string) => new URL(href, site).href;
           LinkedIn
         </a>
       </div>
+      <div class="wrap locale-info">
+        {lang === 'id'
+          ? 'Bahasa awal mengikuti negara IP melalui Country.is. Pilihan bahasa Anda disimpan di browser.'
+          : 'Initial language uses IP country via Country.is. Your language choice is saved in this browser.'}
+      </div>
     </footer>
     <script>
+      const switcher = document.querySelector<HTMLAnchorElement>('.lang-switch');
+      if (switcher && !document.querySelector('#quote')) {
+        const destination = new URL(switcher.href);
+        destination.search = location.search;
+        destination.searchParams.set('lang', switcher.hreflang);
+        if (!document.querySelector('.article-shell')) destination.hash = location.hash;
+        switcher.href = destination.href;
+      }
       const storageKey = 'theme';
       const root = document.documentElement;
       const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
